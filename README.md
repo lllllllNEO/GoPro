@@ -1,20 +1,46 @@
 # GoPro Framework
 
-GoPro is a CLI for previewing where AI coding assistants would find project skills. Choose a project directory and one or more assistants to see the full destination paths.
+[![npm version](https://img.shields.io/npm/v/gopro-framework)](https://www.npmjs.com/package/gopro-framework)
+[![Monthly downloads](https://img.shields.io/npm/dm/gopro-framework)](https://www.npmjs.com/package/gopro-framework)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Version 0.1.0 is a preview.** The CLI does not download skills, create directories, or modify project files. Update and uninstall are placeholders.
+GoPro lets you preview where project skills would go for Codex, Claude Code, and Cursor. Choose one or more assistants to see their destination paths side by side.
 
-## Run from source
+## Quick start
 
-Use Node.js 22 or later. This preview has no external dependencies. From the repository root, open an interactive terminal and run
+With Node.js 22 or later and npm installed, open a terminal in your project directory and run the [published CLI](https://www.npmjs.com/package/gopro-framework).
 
 ```sh
-node bin/gopro.js
+npx gopro-framework
 ```
 
-Select **Install** with the arrow keys and press **Enter**. Choose **Current directory** or enter a **Custom directory**. Relative paths resolve from the directory where you started the CLI.
+**Version 0.1.0 is a preview.** You can explore the menu without changing any project files.
 
-Use **Space** to toggle each assistant, then press **Enter** to confirm at least one selection. For example, selecting Codex and Claude Code for a project at `/work/my-app` prints
+```text
+Welcome to GoPro Framework
+
+? What would you like to do?
+
+❯ Install
+  Update
+  Uninstall
+  Exit
+```
+
+Choose **Install** with the arrow keys and press **Enter**. Select **Current directory** or enter a **Custom directory**. Relative paths start from the directory where you ran the command.
+
+Use **Space** to toggle assistants and **Enter** to confirm at least one selection.
+
+```text
+? Which AI environments do you use?
+Space to select, Enter to confirm at least one.
+
+❯ [x] Codex
+  [x] Claude Code
+  [ ] Cursor
+```
+
+For example, selecting Codex and Claude Code for a project at `/work/my-app` prints
 
 ```text
 Codex -> /work/my-app/.agents/skills
@@ -22,28 +48,22 @@ Claude Code -> /work/my-app/.claude/skills
 Preview only. No changes made.
 ```
 
-## Run with npx
+## Available in 0.1.0
 
-Once version 0.1.0 is published to npm, run this command from your project directory to open the menu without a global installation.
-
-```sh
-npx gopro-framework@0.1.0
-```
-
-## CLI commands
-
-| Command from the repository root | Result |
+| Command | Result |
 | --- | --- |
-| `node bin/gopro.js` | Open the interactive menu. |
-| `node bin/gopro.js install` | Skip the main menu and preview skill paths in an interactive terminal. |
-| `node bin/gopro.js update` | Print a demo message. |
-| `node bin/gopro.js uninstall` | Print a demo message. |
-| `node bin/gopro.js --version` | Print the CLI version. |
-| `node bin/gopro.js --help` | List available commands. |
+| `npx gopro-framework` | Open the interactive menu. |
+| `npx gopro-framework install` | Skip the main menu and preview skill paths. |
+| `npx gopro-framework --version` | Print the CLI version. |
+| `npx gopro-framework --help` | List commands. |
+
+### Planned functionality
+
+Skill downloads, directory creation, and installation are planned for a future release. The `update` and `uninstall` commands currently print demo messages.
 
 ## AI environments
 
-The CLI reads [config/environments.json](config/environments.json) to build the menu. Each path is relative to the selected project directory.
+Each skill directory is relative to the project directory you select.
 
 | Assistant | Skill directory |
 | --- | --- |
@@ -51,7 +71,15 @@ The CLI reads [config/environments.json](config/environments.json) to build the 
 | Claude Code | `.claude/skills/` |
 | Cursor | `.cursor/skills/` |
 
-To add an option in a local checkout, add an entry with a unique `id`, a display `name`, a relative `skillsPath`, and `enabled` set to `true`. Set `enabled` to `false` to hide an option. Restart the CLI to see the change.
+## Local development
+
+Run the CLI from the repository root to test local changes. Version 0.1.0 has no external dependencies.
+
+```sh
+node bin/gopro.js
+```
+
+The menu reads [config/environments.json](config/environments.json). To add an option, create an entry with a unique `id`, a display `name`, a relative `skillsPath`, and `enabled` set to `true`. Set `enabled` to `false` to hide an option. Restart the local CLI to see the change.
 
 ## License
 
