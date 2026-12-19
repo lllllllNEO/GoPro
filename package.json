@@ -1,0 +1,23 @@
+{
+  "name": "gopro-framework",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "lllllllNEO (https://github.com/lllllllNEO)",
+  "keywords": ["cli", "ai-agents", "agent-skills", "codex", "claude-code", "developer-tools"],
+  "homepage": "https://github.com/lllllllNEO/GoPro",
+  "bugs": {
+    "url": "https://github.com/lllllllNEO/GoPro/issues"
+  },
+  "files": ["bin/gopro.js", "config/environments.json"],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "gopro-framework": "bin/gopro.js"
+  },
+  "description": "Preview GoPro installation paths for AI coding assistants without modifying your project.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lllllllNEO/GoPro.git"
+  }
+}

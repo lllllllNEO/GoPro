@@ -1,0 +1,20 @@
+[
+  {
+    "id": "codex",
+    "name": "Codex",
+    "skillsPath": ".agents/skills/",
+    "enabled": true
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "skillsPath": ".claude/skills/",
+    "enabled": true
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "skillsPath": ".cursor/skills/",
+    "enabled": true
+  }
+]
