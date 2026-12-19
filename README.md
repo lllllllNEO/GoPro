@@ -4,82 +4,44 @@
 [![Monthly downloads](https://img.shields.io/npm/dm/gopro-framework)](https://www.npmjs.com/package/gopro-framework)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-GoPro lets you preview where project skills would go for Codex, Claude Code, and Cursor. Choose one or more assistants to see their destination paths side by side.
+GoPro Framework installs **GoPro Test**, a project skill for checking that your AI assistant can discover and run a skill. Version 0.2.0 bundles the skill with the CLI. Once the package is available locally, normal installation works offline.
 
 ## Quick start
 
-With Node.js 22 or later and npm installed, open a terminal in your project directory and run the [published CLI](https://www.npmjs.com/package/gopro-framework).
+Open an interactive terminal in your project directory with Node.js 22 or later and npm installed.
 
 ```sh
-npx gopro-framework
+npx gopro-framework@0.2.0
 ```
 
-**Version 0.1.0 is a preview.** You can explore the menu without changing any project files.
+1. Leave **Action** on **Install**. The default destination is the current directory. To change it, highlight **Directory**, press **Enter**, type a path and press **Enter** again. Relative paths start from the directory where you launched the CLI.
+2. Use **Up/Down** to navigate and **Space** to toggle assistants. Codex is selected by default.
+3. Highlight **Start Installation** and press **Enter**. The CLI creates the required directories, copies the skill and verifies its contents. It prints each installed path.
 
-```text
-Welcome to GoPro Framework
+## Verify the installation
 
-? What would you like to do?
+Open a new Codex chat in the destination project and invoke `$gopro-test`. The expected response is `Hello World`.
 
-❯ Install
-  Update
-  Uninstall
-  Exit
-```
-
-Choose **Install** with the arrow keys and press **Enter**. Select **Current directory** or enter a **Custom directory**. Relative paths start from the directory where you ran the command.
-
-Use **Space** to toggle assistants and **Enter** to confirm at least one selection.
-
-```text
-? Which AI environments do you use?
-Space to select, Enter to confirm at least one.
-
-❯ [x] Codex
-  [x] Claude Code
-  [ ] Cursor
-```
-
-For example, selecting Codex and Claude Code for a project at `/work/my-app` prints
-
-```text
-Codex -> /work/my-app/.agents/skills
-Claude Code -> /work/my-app/.claude/skills
-Preview only. No changes made.
-```
-
-## Available in 0.1.0
-
-| Command | Result |
+| Assistant | File created relative to the project root |
 | --- | --- |
-| `npx gopro-framework` | Open the interactive menu. |
-| `npx gopro-framework install` | Skip the main menu and preview skill paths. |
-| `npx gopro-framework --version` | Print the CLI version. |
-| `npx gopro-framework --help` | List commands. |
+| Codex | `.agents/skills/gopro-test/SKILL.md` |
+| Claude Code | `.claude/skills/gopro-test/SKILL.md` |
+| Cursor | `.cursor/skills/gopro-test/SKILL.md` |
 
-### Planned functionality
+If any selected destination file already exists, installation stops before copying. Review the existing file before retrying. To remove an unchanged installation manually, delete only the GoPro Test file listed above for each selected assistant.
 
-Skill downloads, directory creation, and installation are planned for a future release. The `update` and `uninstall` commands currently print demo messages.
+## CLI behavior
 
-## AI environments
-
-Each skill directory is relative to the project directory you select.
-
-| Assistant | Skill directory |
-| --- | --- |
-| Codex | `.agents/skills/` |
-| Claude Code | `.claude/skills/` |
-| Cursor | `.cursor/skills/` |
+- `install` opens the interactive installer. Installing requires an interactive terminal.
+- **Update** and **Uninstall** are previews and leave project files unchanged.
+- `--version` prints the CLI version. `--help` lists the commands.
+- The menu checks Node.js and npm. On Windows, it can offer to install Node.js LTS with npm using WinGet after confirmation. This requires network access. The bundled skill needs neither Git nor Python.
 
 ## Local development
 
-Run the CLI from the repository root to test local changes. Version 0.1.0 has no external dependencies.
+Run `node bin/gopro.js` from the repository root to test local changes. The menu reads `config/environments.json`. Each enabled entry defines an assistant and its project-relative skill directory.
 
-```sh
-node bin/gopro.js
-```
-
-The menu reads [config/environments.json](config/environments.json). To add an option, create an entry with a unique `id`, a display `name`, a relative `skillsPath`, and `enabled` set to `true`. Set `enabled` to `false` to hide an option. Restart the local CLI to see the change.
+Developer mode can download and execute a branch installer from GitHub after confirmation. It requires network access and `tar`. Only confirm if you trust the selected branch. The branch installer opens its own menu.
 
 ## License
 
