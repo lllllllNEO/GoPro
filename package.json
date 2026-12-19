@@ -8,14 +8,14 @@
   "bugs": {
     "url": "https://github.com/lllllllNEO/GoPro/issues"
   },
-  "files": ["bin/gopro.js", "config/environments.json"],
+  "files": ["bin/gopro.js", "bin/bootstrap.js", "config/environments.json", "skills/gopro-test/SKILL.md"],
   "engines": {
     "node": ">=22"
   },
   "bin": {
     "gopro-framework": "bin/gopro.js"
   },
-  "description": "Preview GoPro installation paths for AI coding assistants without modifying your project.",
+  "description": "Install GoPro Test for AI coding assistants.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lllllllNEO/GoPro.git"
