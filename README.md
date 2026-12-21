@@ -4,13 +4,32 @@ GoPro installs project-local AI skills for **Codex**, **Claude Code** and **Curs
 
 ## Windows setup without Node.js or Git
 
-Save the repository's `install.ps1` outside your project. In Windows PowerShell, open the folder where you want to use GoPro and run the following command if you saved the file in Downloads.
+### 1. PowerShell says "The term 'npx' is not recognized"
+
+PowerShell cannot find `npx`. This can happen when Node.js and npm are missing or unavailable in the current terminal. Open Windows PowerShell in your target project folder. Review the [GoPro installer](https://github.com/lllllllNEO/GoPro/blob/master/install.ps1) before running it. This command downloads it directly from this repository and starts setup without `npx` or Git.
 
 ```powershell
-powershell.exe -NoProfile -File "$HOME\Downloads\install.ps1" -Download
+& {
+    Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/lllllllNEO/GoPro/master/install.ps1" -OutFile "$env:TEMP\gopro-install.ps1" -ErrorAction Stop
+    powershell.exe -NoProfile -File "$env:TEMP\gopro-install.ps1" -Download
+}
 ```
 
-The installer checks prerequisites and asks before installing missing tools via WinGet and uv. If WinGet is unavailable, install or update App Installer from Microsoft Store. The installer downloads the master ZIP into a temporary folder, starts the menu in your project and removes the temporary files on exit. Use `-CheckOnly` to check prerequisites without installing anything.
+`$env:TEMP` points to your Windows temporary folder. `gopro-install.ps1` is the local name for the repository's `install.ps1`. No username or path edits are needed.
+
+The installer checks prerequisites and asks before installing missing tools via WinGet and uv. If WinGet is unavailable, install or update App Installer from Microsoft Store. The installer downloads the master ZIP into a temporary folder, starts the menu in your project and removes the extracted files on exit. Use `-CheckOnly` instead of `-Download` to check prerequisites without installing anything.
+
+### 2. PowerShell says "running scripts is disabled on this system"
+
+If the download above succeeded but PowerShell blocked the script, run the following command from the same project folder **only if you trust the downloaded script**. If the download failed or the file is missing, repeat step 1 first. Skip this command if the installer already opened.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\gopro-install.ps1" -Download
+```
+
+This disables execution policy checks for the new PowerShell process only. It does not permanently change Windows settings. On managed computers, [Group Policy can take precedence](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1). If the script is still blocked, contact your administrator.
+
+### Limited network access
 
 If GitHub is inaccessible, run the script from a trusted extracted GoPro ZIP without `-Download`. Missing prerequisites and Python packages still need a working download source.
 
