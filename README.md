@@ -10,7 +10,7 @@ Save the repository's `install.ps1` outside your project. In Windows PowerShell,
 powershell.exe -NoProfile -File "$HOME\Downloads\install.ps1" -Download
 ```
 
-The installer checks prerequisites and asks before installing missing tools via WinGet and uv. If WinGet is unavailable, install or update App Installer from Microsoft Store. The installer downloads the master ZIP into a temporary folder, starts the menu in your project and removes the temporary files on exit. Use `-Download -Branch develop` for development builds. Use `-CheckOnly` to check prerequisites without installing anything.
+The installer checks prerequisites and asks before installing missing tools via WinGet and uv. If WinGet is unavailable, install or update App Installer from Microsoft Store. The installer downloads the master ZIP into a temporary folder, starts the menu in your project and removes the temporary files on exit. Use `-CheckOnly` to check prerequisites without installing anything.
 
 If GitHub is inaccessible, run the script from a trusted extracted GoPro ZIP without `-Download`. Missing prerequisites and Python packages still need a working download source.
 
@@ -28,7 +28,7 @@ For the main branch, run
 npx github:lllllllNEO/GoPro#master
 ```
 
-These commands fetch the repository from GitHub. They do not require a published GoPro release on npm.
+This command fetches the repository from GitHub. It does not require a published GoPro release on npm.
 
 1. Leave **Action** on **Install** and check **Directory**. The default destination is your current project.
 2. Use the arrow keys to navigate and **Space** to select assistants. Codex is selected by default.
