@@ -2,7 +2,19 @@
 
 GoPro installs project-local AI skills for **Codex**, **Claude Code** and **Cursor**. Start with a product idea or an existing codebase, then use the same project files to plan work, implement changes and review the result.
 
-## Install from GitHub
+## Windows setup without Node.js or Git
+
+Save the repository's `install.ps1` outside your project. In Windows PowerShell, open the folder where you want to use GoPro and run the following command if you saved the file in Downloads.
+
+```powershell
+powershell.exe -NoProfile -File "$HOME\Downloads\install.ps1" -Download
+```
+
+The installer checks prerequisites and asks before installing missing tools via WinGet and uv. If WinGet is unavailable, install or update App Installer from Microsoft Store. The installer downloads the master ZIP into a temporary folder, starts the menu in your project and removes the temporary files on exit. Use `-Download -Branch develop` for development builds. Use `-CheckOnly` to check prerequisites without installing anything.
+
+If GitHub is inaccessible, run the script from a trusted extracted GoPro ZIP without `-Download`. Missing prerequisites and Python packages still need a working download source.
+
+## Install with npx
 
 Open an interactive terminal in the project where you want to use GoPro. You need Node.js 22+, npm, Git, [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. Check that uv can find a local Python interpreter.
 
