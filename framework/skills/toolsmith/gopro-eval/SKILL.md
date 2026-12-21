@@ -40,7 +40,7 @@ Runners read the harness from customization themselves; in a project without GoP
 Trigger:
 
 ```
-uv run "{skill-root}/scripts/run_triggers.py" \
+uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/run_triggers.py" \
   --skill-path <skill> --queries <queries-file> --output-dir "{reports_folder}" \
   [--runs-per-query N]
 ```
@@ -48,7 +48,7 @@ uv run "{skill-root}/scripts/run_triggers.py" \
 Matrix, with the folders that hold the install's skills (the repository's `skills/`, or the skills folders the user's tool loads):
 
 ```
-uv run "{skill-root}/scripts/run_matrix.py" \
+uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/run_matrix.py" \
   --skills <folder> [--skills <folder> ...] --queries <trigger-matrix.json> --output-dir "{reports_folder}" \
   [--runs-per-query N]
 ```

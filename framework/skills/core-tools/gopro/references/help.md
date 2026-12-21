@@ -20,8 +20,8 @@ Speak in plain English: name people, skills, and deliverables naturally using ea
 
 When `--digest` does not settle a question, go deeper in this order and stop when it does:
 
-1. Run `uv run "{skill-root}/scripts/knowledge.py" --search "<query>"` (or `--topic <owner/slug>`) with the same `--root` and `--project-root` flags to load matching topic sections, custom local knowledge (`_gopro/custom/knowledge/`), external source `how:` pointers (`External & Custom Knowledge`), and cross-links.
-2. Run `uv run "{skill-root}/scripts/knowledge.py" --templates` with the same `--root` flags (adding `--project-root "{project-root}"` when `_gopro/` exists, plus `--module`, `--agent`, or `--query` as needed) for template descriptions and `not_for` boundaries, or `list_templates.py --brief` if resolving external libraries or URLs.
+1. Run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/knowledge.py" --search "<query>"` (or `--topic <owner/slug>`) with the same `--root` and `--project-root` flags to load matching topic sections, custom local knowledge (`_gopro/custom/knowledge/`), external source `how:` pointers (`External & Custom Knowledge`), and cross-links.
+2. Run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/knowledge.py" --templates` with the same `--root` flags (adding `--project-root "{project-root}"` when `_gopro/` exists, plus `--module`, `--agent`, or `--query` as needed) for template descriptions and `not_for` boundaries, or `list_templates.py --brief` if resolving external libraries or URLs.
 3. Check the skill's own `SKILL.md` / `references/`, then the module's `Docs` URL. If nothing answers it, say so rather than guess.
 
 When `Problems` names a missing module record (`install` command), say that skill has no module help installed and relay its `install` command. When the user asks about upgrading or migrating, check both the matching upgrade/migration help topic (via `--search`/`--topic`) and `migrations` (from `knowledge.py` without `--digest`).

@@ -8,7 +8,7 @@ The outcome is arrival framing — titles, subtitles, opening hooks, blurbs, abs
 - Apply Verbalized Sampling: internally generate 6+ candidates spanning safe-to-wild across the probability tail, discard the obvious three clichés, and present 3 sharp, genuinely different tail options paired with 1 grounded straight anchor, noting why each angle pulls a different listener or reader in.
 - Cash every promise against the actual draft: list every implied claim or transformation in the leading pairs and flag any mismatch as a promise problem to solve in the draft or trim from the framing. Never propose clickbait the piece cannot back up.
 - Run deterministic blacklist lint on the written framing file before presenting:
-  `uv run "{skill-root}/scripts/creative_lint.py" lint "<packaging-path>" --blacklist "{record_folder}/blacklist.md" --surface written`
+  `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/creative_lint.py" lint "<packaging-path>" --blacklist "{record_folder}/blacklist.md" --surface written`
 
 ## Hand back
 

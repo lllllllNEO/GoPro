@@ -23,6 +23,53 @@ function runtime() {
   }
 }
 
+function prepareWheels(stage, python) {
+  const wheels = path.join(stage, "_gopro", "wheels");
+  const requirements = ["jinja2>=3.1", "pyyaml>=6.0.2,<7", "tiktoken"];
+  const local = process.env.GOPRO_WHEELS;
+  fs.mkdirSync(wheels, { recursive: true });
+  const args = ["download", "--only-binary=:all:", "--dest", wheels, "--disable-pip-version-check",
+    "--retries", "1", "--timeout", "20"];
+
+  try {
+    if (local) {
+      for (const entry of fs.readdirSync(local, {withFileTypes: true})) {
+        if (entry.isFile() && entry.name.endsWith(".whl"))
+          fs.copyFileSync(path.join(local, entry.name), path.join(wheels, entry.name));
+      }
+    } else {
+      const hasPip = spawnSync(python, ["-I", "-m", "pip", "--version"], {cwd: stage, windowsHide: true}).status === 0;
+      const prefix = hasPip ? ["-I", "-m", "pip"] :
+        ["run", "--no-project", "--no-config", "--python", python, "--with", "pip", "python", "-I", "-m", "pip"];
+      run(hasPip ? python : "uv", [...prefix, ...args, ...requirements], stage, 180000);
+    }
+    run("uv", ["run", "--offline", "--no-index", "--no-cache", "--no-project", "--python", python,
+      "--find-links", wheels, ...requirements.flatMap(r => ["--with", r]),
+      "python", "-I", "-c", "import yaml, jinja2, tiktoken"], stage);
+    const tokenDir = path.join(wheels, "token-data");
+    const key = "9b5ad71b2ce5302211f9c61530b329a4922fc6a4";
+    try {
+      fs.mkdirSync(tokenDir);
+      if (local) {
+        fs.copyFileSync(path.join(local, "token-data", key), path.join(tokenDir, key));
+      } else {
+        run("uv", ["run", "--no-cache", "--offline", "--no-index", "--find-links", wheels,
+          "--python", python, "--with", "tiktoken", "python", "-I", "-c",
+          "import sys,os,tiktoken;os.environ['TIKTOKEN_CACHE_DIR']=sys.argv[1];tiktoken.get_encoding('cl100k_base')",
+          tokenDir], stage, 30000);
+      }
+      const hash = require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(tokenDir, key))).digest("hex");
+      if (hash !== "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7")
+        throw Error("Invalid token data");
+    } catch (error) {
+      fs.rmSync(tokenDir, { recursive: true, force: true });
+      return "Exact token counting unavailable offline. Toolsmith may use estimates.";
+    }
+  } catch (err) {
+    throw Error("Python packages unavailable. Check PyPI access or set GOPRO_WHEELS to a local wheel folder. " + err.message);
+  }
+}
+
 function folders(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
 }
@@ -87,6 +134,7 @@ function install(directory, environments, deps = runtime()) {
     }
     fs.writeFileSync(answers, lines.join("\n") + "\n", { flag: "wx" });
     setup("--module-answers", answers);
+    const warning = prepareWheels(stage, deps.python);
     const notices = path.join(stage, "_gopro", "licenses", "cli");
     fs.mkdirSync(notices, { recursive: true });
     fs.copyFileSync(path.join(__dirname, "../LICENSE"), path.join(notices, "LICENSE"), fs.constants.COPYFILE_EXCL);
@@ -131,7 +179,9 @@ function install(directory, environments, deps = runtime()) {
       if (check.shared_scripts !== "current" || !modules.every(m => check.scopes.project.includes(m)))
         throw Error("Installed framework verification failed: " + folder);
     }
-    return roots.map(root => path.join(project, root));
+    const targets = roots.map(root => path.join(project, root));
+    if (warning) targets.warning = warning;
+    return targets;
   } catch (err) {
     for (const [file, dir] of created.reverse()) {
       try { if (dir) fs.rmdirSync(file); else fs.unlinkSync(file); }

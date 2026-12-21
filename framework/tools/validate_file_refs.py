@@ -218,6 +218,9 @@ def is_resolvable(ref_str: str) -> bool:
 
 
 def is_install_only(cleaned_path: str) -> bool:
+    # The installer creates this directory from platform-specific Python wheels.
+    if cleaned_path == "wheels":
+        return True
     # Skip paths that only exist in the installed _gopro/ structure, not in skills/
     if any(cleaned_path.startswith(prefix) for prefix in INSTALL_ONLY_PATHS):
         return True

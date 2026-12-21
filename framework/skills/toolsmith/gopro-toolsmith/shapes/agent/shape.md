@@ -25,7 +25,7 @@ For each thing the agent does:
 - A capability file otherwise, to the canon: outcome, consumer, bar, non-inferables, nothing more; the persona supplies voice and route.
 - One big enough for its own skill is a later build: note it in the execution plan and as a `recommended_skills` gap in `gpmod.toml`.
 
-Never copy another skill's content in; name it. For GoPro process, team knowledge, other modules, external sources, or cross-module next steps outside its own files, wire a one-line direct `uv run "{project-root}/_gopro/scripts/knowledge.py" --skill "{skill-root}" --project-root "{project-root}" --search "<query>" --agent <self>` lookup rather than hopping through `gopro`.
+Never copy another skill's content in; name it. For GoPro process, team knowledge, other modules, external sources, or cross-module next steps outside its own files, wire a one-line direct `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/knowledge.py" --skill "{skill-root}" --project-root "{project-root}" --search "<query>" --agent <self>` lookup rather than hopping through `gopro`.
 
 Changing the persona or the menu is the `gopro-customize` skill's job, never a capability that writes `_gopro/custom/` (a memory agent's own dominion entries are the one exception, in its shape); put `skill = "gopro-customize"` on the menu when the user wants it offered.
 

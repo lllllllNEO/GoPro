@@ -33,7 +33,7 @@ Read only the branch your call needs, leaving later phases unloaded until reache
 
 ## Choose and merge the template
 
-Unless given a path or URL, list templates: `uv run "{project-root}/_gopro/scripts/list_templates.py" --libraries-of "{skill-root}" <caller libraries> "{skill-root}/assets" --project-root "{project-root}" --root "<skills folder>" --brief`, passing one `--root` per active skills folder, project folders first. It reads `{workflow.template_libraries}` first and module libraries last.
+Unless given a path or URL, list templates: `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/list_templates.py" --libraries-of "{skill-root}" <caller libraries> "{skill-root}/assets" --project-root "{project-root}" --root "<skills folder>" --brief`, passing one `--root` per active skills folder, project folders first. It reads `{workflow.template_libraries}` first and module libraries last.
 
 Follow any `tool_sources` entry with the named tool, read GitHub sources via `gh`, and build a structure from `document-template` in `{skill-root}/assets` when asked for a new template. Report any `unreachable` library, `orphaned` extension, or unexpected `missing` path (the default custom path may be missing) and continue unless the requested template lived there.
 
@@ -81,7 +81,7 @@ Group related questions cleanly, and close each section only when `done when` ho
 
 ## Progress
 
-Before every message that asks the user something or closes a section in `step-by-step` (unless headless), run `uv run "{skill-root}/scripts/progress.py" --project-root "{project-root}" "{doc}" "{scratch}/template.md"` and open with `Title · Opening` before section 1 or `Title · Section (X of Y)` afterward after any caller icon. Never compute counts from memory; when reader headings caused `missing`/`extra` mismatches, count the document's open markers directly.
+Before every message that asks the user something or closes a section in `step-by-step` (unless headless), run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/progress.py" --project-root "{project-root}" "{doc}" "{scratch}/template.md"` and open with `Title · Opening` before section 1 or `Title · Section (X of Y)` afterward after any caller icon. Never compute counts from memory; when reader headings caused `missing`/`extra` mismatches, count the document's open markers directly.
 
 In `freeform` and `fast`, skip visible progress counters (`Section X of Y` or open-section counts) in chat and run `progress.py` silently before Finalize as an internal completeness gate. Check `companions` if reported; the moment `progress.py` emits `next_phase: "finalize"` — or, on `missing`/`extra` reader-heading fallback, once zero `<!-- open -->` markers remain in `{doc}` — load `references/finalize.md` and execute `required_sequence` in order.
 

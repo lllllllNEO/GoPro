@@ -384,6 +384,7 @@ def fetch_or_cached_updates(
                 and entry.get("update_source") == installed.parsed.update_source
                 and entry.get("pinned_ref") == _setup.pinned_ref(project_root, installed)
                 and isinstance(entry.get("report"), dict)
+                and entry["report"].get("state") != "could-not-check"
             ):
                 usable[installed.module] = entry["report"]
         if len(usable) == len(modules):
@@ -517,12 +518,14 @@ def run_check(
     except OSError:
         gopro_exists = False
     first_run = gopro_exists and not bool(state.get("first_run_offered", False))
-    if not updates and not issues and not first_run:
+    failures = {key: r.get("reason", "unknown") for key, r in reports.items() if r.get("state") == "could-not-check"}
+    if not updates and not issues and not first_run and not failures:
         return {"action_needed": False}
     return {
         "action_needed": True,
         "first_run": first_run,
         "updates": updates,
+        **({"update_errors": failures} if failures else {}),
         "local_issues": issues,
         "cache_hit": cache_hit,
     }

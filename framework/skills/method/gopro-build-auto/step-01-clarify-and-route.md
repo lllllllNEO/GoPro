@@ -15,7 +15,7 @@ followup_pass: '' # set at runtime when a `built` or `done` plan is re-dispatche
 
 Use the invocation prompt as the intent.
 
-The invocation prompt names a ticket from the tree when it calls a reference a ticket (such as `ticket 1.2`, a ticket file's name, or a ticket's title), or points to a file whose frontmatter `type` is `story`, `spike`, or `bug`, whatever its `status`. A ref or title it does not present as a ticket is not one. Resolve a named ticket's plan, entry, and prerequisites with `uv run "{project-root}/_gopro/method/scripts/tickets.py" --project-root "{project-root}" find <ref>`; for a ticket file, pass its folder before its file name. Non-zero exit → HALT with status `blocked` and blocking condition `ticket not resolved`, with find's error. Otherwise follow **Ticket resolution** (below).
+The invocation prompt names a ticket from the tree when it calls a reference a ticket (such as `ticket 1.2`, a ticket file's name, or a ticket's title), or points to a file whose frontmatter `type` is `story`, `spike`, or `bug`, whatever its `status`. A ref or title it does not present as a ticket is not one. Resolve a named ticket's plan, entry, and prerequisites with `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/method/scripts/tickets.py" --project-root "{project-root}" find <ref>`; for a ticket file, pass its folder before its file name. Non-zero exit → HALT with status `blocked` and blocking condition `ticket not resolved`, with find's error. Otherwise follow **Ticket resolution** (below).
 
 If the invocation prompt explicitly points to an existing plan file with recognized `status` frontmatter, set `plan_file`, then **EARLY EXIT** to the appropriate step:
 - `draft` → `{{ rendered("step-02-plan.md") }}`
@@ -36,7 +36,7 @@ This runs on the output of `tickets.py find` for one ticket. Set `ticket_args` t
 
 Do not re-read `sources:` (the ticket already distills them). Read the `References` and `companions:` relevant to this change (such as UX `DESIGN.md`, `EXPERIENCE.md`, mockups, and architecture contracts), and follow a container's `parent:` only when the epic defers something upward.
 
-Never write to a ticket file, and never run `pull`; only HALT runs `mark`. The one exception: when this build leaves something a later ticket of the same epic must act on, add one line naming it with `uv run "{project-root}/_gopro/method/scripts/tickets.py" --project-root "{project-root}" note <find's folder> <entry id> "<note>"`, and record it in `## Implementation Notes`.
+Never write to a ticket file, and never run `pull`; only HALT runs `mark`. The one exception: when this build leaves something a later ticket of the same epic must act on, add one line naming it with `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/method/scripts/tickets.py" --project-root "{project-root}" note <find's folder> <entry id> "<note>"`, and record it in `## Implementation Notes`.
 
 - When the file at find's `plan` exists on disk, treat it as a plan file the invocation prompt pointed to and route it by its `status` (above).
 - Otherwise set `plan_file` to find's `plan`; the plan's frontmatter carries `ticket` set to find's `id`, or to the stem of find's `story_file` when `id` is null, never its `ref`. Continue to INSTRUCTIONS, skipping item 5.

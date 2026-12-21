@@ -8,7 +8,7 @@ Show the proposed template file (or diff), wait for explicit confirmation, write
 
 1. **Locate existing templates:**
    ```
-   uv run "{project-root}/_gopro/scripts/list_templates.py" --libraries-of "<gopro-facilitate-folder>" --libraries-of "<each installed skill whose customize.toml sets template_libraries>" "<gopro-facilitate-folder>/assets" --project-root "{project-root}" --root "<skills-folder>" --brief
+   uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/list_templates.py" --libraries-of "<gopro-facilitate-folder>" --libraries-of "<each installed skill whose customize.toml sets template_libraries>" "<gopro-facilitate-folder>/assets" --project-root "{project-root}" --root "<skills-folder>" --brief
    ```
    Repeat `--root` for each active skills folder. Match the user's request to a template `id`; if multiple templates fit, ask which one (or both) to modify. When no existing template matches because the user wants a brand-new document type, invoke `gopro-facilitate` with its `document-template` template instead.
 

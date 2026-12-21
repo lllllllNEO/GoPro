@@ -10,7 +10,7 @@ agents: [gopro-agent-architect]
 facilitation_order: [context-and-inherited-spine, codebase-grounding, story-seam-contracts, data-schema-and-migrations, component-and-state-flows, ai-and-probabilistic-boundaries, invariants-and-decisions, stack, spine-impact-and-deferred, open-questions]
 guidance: guidance-method.md
 rubric: rubric-architecture.md
-lint: uv run "{project-root}/_gopro/method/scripts/spec_lint.py" "{doc}"
+lint: uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/method/scripts/spec_lint.py" "{doc}"
 status: draft
 created: ""
 updated: ""

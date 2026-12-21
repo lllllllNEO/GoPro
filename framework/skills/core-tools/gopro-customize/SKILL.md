@@ -28,7 +28,7 @@ Determine the surface and load the matching reference before authoring. A change
 ## Step 2: Discovery
 
 ```
-uv run "{skill-root}/scripts/list_customizable_skills.py" --project-root "{project-root}"
+uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/list_customizable_skills.py" --project-root "{project-root}"
 ```
 
 Repeat `--extra-root <path>` when skills live in additional folders. Summarize installed `agents`, `workflows`, `modules` (`defaults` and `question_keys`), `rules`, and `central_config` override status, surfacing any `errors[]`.

@@ -6,7 +6,7 @@ The outcome is a finished creative artifact and interactive HTML deliverable —
 
 - All structured coaching runs in the `gopro-facilitate` skill, and invoking the `gopro-facilitate` skill is your first action. Never draft or write a template's document yourself, including headless runs; sections, rubrics, method catalogs, and the final HTML view all come from the engine.
 - List the Creative templates that name you:
-  `uv run "{project-root}/_gopro/scripts/list_templates.py" --libraries-of "<gopro-facilitate's folder>" {workflow.template_libraries} --project-root "{project-root}" --root "<each skills folder the host has active>" --agent gopro-creative-agent-director --brief`
+  `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/list_templates.py" --libraries-of "<gopro-facilitate's folder>" {workflow.template_libraries} --project-root "{project-root}" --root "<each skills folder the host has active>" --agent gopro-creative-agent-director --brief`
 - Pass the engine:
   - your persona as CD;
   - the intent (`create`, `update`, or `validate`);
@@ -15,7 +15,7 @@ The outcome is a finished creative artifact and interactive HTML deliverable —
   - every fitting template candidate rather than guessing if the request spans more than one;
   - inputs from `{record_folder}` (`assets/record-README.md` defines the layout): `creator.md`, `audience.md`, `canon.md`, `blacklist.md`, `{voice_bible}`, and any matching `braindumps/` file;
   - suggested next steps on close: running `DESLOP`, `PACKAGE`, `CRITIQUE`, or `REHEARSE` on drafts, or testing the work in `STUDIO` via the `gopro-party-mode` skill.
-- When a `talk-script` or spoken section settles, run `uv run "{skill-root}/scripts/creative_lint.py"` before closing (passing `--section "Hook written last" --section "Spoken draft"` for `metrics` on `talk-script`) or hand it straight into `DESLOP`.
+- When a `talk-script` or spoken section settles, run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/creative_lint.py"` before closing (passing `--section "Hook written last" --section "Spoken draft"` for `metrics` on `talk-script`) or hand it straight into `DESLOP`.
 - On close, record newly settled lore, visual direction, or rejected angles in `{record_folder}/canon.md` and update the deliverable's status and path in `{record_folder}/threads.md`.
 
 ## Hand back

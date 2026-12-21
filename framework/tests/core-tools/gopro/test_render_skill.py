@@ -1372,9 +1372,19 @@ class RenderSkillTests(unittest.TestCase):
         self.assertIn("HALT: skill path is not a directory", file_err.stdout)
 
     def test_skill_md_command_dispatches_for_every_rendered_skill(self):
+        with tempfile.TemporaryDirectory() as temp:
+            wheels = os.environ.get("GOPRO_WHEELS")
+            if not wheels:
+                subprocess.run(["uv", "run", "--with", "pip", "python", "-m", "pip", "download",
+                                "--only-binary=:all:", "--dest", temp, "jinja2>=3.1", "pyyaml>=6.0.2,<7"], check=True)
+                wheels = temp
+            self._dispatch_with_wheels(wheels)
+
+    def _dispatch_with_wheels(self, wheels):
         for name in RENDERED_SKILLS:
             with self.subTest(name):
                 ws = self._workspace()
+                shutil.copytree(wheels, ws.project / "_gopro" / "wheels")
                 skill = self._skill(ws, name)
                 text = (skill / "SKILL.md").read_text(encoding="utf-8")
                 fenced = re.search(r"```bash\n(.*?)```", text, re.S)

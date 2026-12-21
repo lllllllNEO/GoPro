@@ -6,7 +6,7 @@ Set `{target}` to the skill folder. `{reports_folder}` was set at activation; if
 
 ## Pre-pass
 
-`uv run "{skill-root}/scripts/prepass.py" "{target}"` gives one JSON. Every lens reads it first, then every prompt file of the skill.
+`uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/prepass.py" "{target}"` gives one JSON. Every lens reads it first, then every prompt file of the skill.
 
 ## Lenses
 

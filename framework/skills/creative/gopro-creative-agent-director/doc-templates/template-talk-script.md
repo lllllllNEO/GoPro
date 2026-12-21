@@ -49,4 +49,4 @@ updated: ""
 <!-- built: from the settled spoken body. The final Target-Transformation-Stakes cold open that matches what the talk actually proves, plus closing CTA/ease transition. -->
 
 ## Pacing and lint check
-<!-- built: from `uv run "{skill-root}/scripts/creative_lint.py"` (from CD's skill folder, passing `--section "Hook written last" --section "Spoken draft"` to `metrics`) on the settled script. Recorded word count, estimated runtime (`MM:SS` at measured WPM), burstiness check, and blacklist status. -->
+<!-- built: from `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/creative_lint.py"` (from CD's skill folder, passing `--section "Hook written last" --section "Spoken draft"` to `metrics`) on the settled script. Recorded word count, estimated runtime (`MM:SS` at measured WPM), burstiness check, and blacklist status. -->

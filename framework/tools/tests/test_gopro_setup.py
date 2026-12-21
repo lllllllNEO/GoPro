@@ -3296,7 +3296,7 @@ class GoProStatusTests(unittest.TestCase):
             self.assertEqual(report["next"], "npx skills update")
             self.assertEqual(snapshot(root), before)
 
-    def test_source_resolution_uses_https_roots_and_pins_github_to_main(self):
+    def test_source_resolution_uses_https_roots_and_pins_gopro_to_master(self):
         setup = load_setup()
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -3315,7 +3315,7 @@ class GoProStatusTests(unittest.TestCase):
             self.assertEqual(urls[0], "https://example.test/tree/gpmod-httpsmod/gpmod.toml")
             self.assertEqual(
                 urls[1],
-                "https://raw.githubusercontent.com/lllllllNEO/GoPro/main/skills/gpmod-githugpmod/gpmod.toml",
+                "https://raw.githubusercontent.com/lllllllNEO/GoPro/master/skills/gpmod-githugpmod/gpmod.toml",
             )
             self.assertEqual([item["state"] for item in reports], ["current", "current"])
             self.assertEqual([item["source_version"] for item in reports], ["1.2.3", "1.2.3"])

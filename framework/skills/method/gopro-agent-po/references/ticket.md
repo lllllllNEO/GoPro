@@ -68,7 +68,7 @@ Check its level (an entry: 1–2 outcome sentences and verification approach; Re
 {% if workflow.ticket_template %}
 Once the user approves full requirements and verification, run `tickets.py trace <folder>` alongside the Ticket check in `validate.md`, set `refined: true`, and save via `write` (`board.md`) — or keep local until published.
 {% else %}
-Once the user approves full requirements and verification, run `uv run "{project-root}/_gopro/method/scripts/spec_lint.py" "<ticket file>"` (when present) as an advisory check and `tickets.py trace <folder>` alongside `validate.md`. Fix genuine EARS or clarity gaps without fighting intentional user-approved wording. Then set `refined: true` and save via `write` (`board.md`) — or keep local until published.
+Once the user approves full requirements and verification, run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/method/scripts/spec_lint.py" "<ticket file>"` (when present) as an advisory check and `tickets.py trace <folder>` alongside `validate.md`. Fix genuine EARS or clarity gaps without fighting intentional user-approved wording. Then set `refined: true` and save via `write` (`board.md`) — or keep local until published.
 {% endif %}
 Report the file path and invite the user to start a fresh chat for `gopro-build` (or start it per `board.md`).
 

@@ -9,7 +9,7 @@ agents: [gopro-agent-pm]
 facilitation_order: [context, invariants, journeys-and-flows, rules-edge-cases-and-failure-modes, requirements, instrumentation, seams, product-specifics, changes-to-the-parent, chunky-story-slice-map, open-questions]
 guidance: guidance-method.md
 rubric: rubric-planning.md
-lint: uv run "{project-root}/_gopro/method/scripts/spec_lint.py" "{doc}"
+lint: uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/method/scripts/spec_lint.py" "{doc}"
 status: draft
 created: ""
 updated: ""

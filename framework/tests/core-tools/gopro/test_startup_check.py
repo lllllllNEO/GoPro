@@ -337,12 +337,14 @@ changelog_url = "https://example.com/alpha/changelog"
         self.assertEqual(alpha["update"]["state"], "newer-available")
         self.assertEqual(alpha["update"]["source_version"], "1.5.0")
 
-    def test_offline_error_fails_silently_without_blocking(self):
+    def test_offline_error_reports_unverified_modules(self):
         project, skills, gopro_skill, _remote = _make_workspace(self.root)
         startup_check.mark_onboarded(project)
         with mock.patch.object(startup_check._setup, "read_source_file", side_effect=OSError("network unreachable")):
             res = startup_check.run_check(project, gopro_skill, roots=(skills,))
-        self.assertEqual(res, {"action_needed": False})
+        self.assertTrue(res["action_needed"])
+        self.assertEqual(res["updates"], [])
+        self.assertEqual(res["update_errors"], dict.fromkeys(["alpha", "core-tools"], "network unreachable"))
 
     def test_cli_dismiss_multiple_modules_atomically(self):
         project, skills, gopro_skill, _remote = _make_workspace(self.root)

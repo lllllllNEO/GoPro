@@ -54,7 +54,7 @@ function menu(initial = "Install") {
       rows.push(id);
       lines.push((focus === id ? "> " : "  ") + label);
     }
-    if (!deps.node || !deps.npm) row("deps", "Install Missing Dependencies");
+    if (!deps.node || !deps.npm || !deps.python) row("deps", "Install Missing Dependencies");
     lines.push("");
     row("action", "Action       < " + action + " >");
     if (branch) row("branch", "Branch       < " + branch + " >  (Enter: load installer)");
@@ -115,13 +115,16 @@ function menu(initial = "Install") {
         close();
         stdin.setRawMode(false);
         stdin.pause();
-        const result = spawnSync(path.join(process.env.LOCALAPPDATA, "Microsoft", "WindowsApps", "winget.exe"), ["install", "--id", "OpenJS.NodeJS.LTS", "--exact", "--source", "winget"], { stdio: "inherit" });
+        const shell = path.join(process.env.SystemRoot, "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
+        const result = spawnSync(shell, ["-NoProfile", "-File", path.join(__dirname, "../install.ps1"), "-DependenciesOnly"], {
+          stdio: "inherit", cwd: path.dirname(process.execPath)
+        });
         stdin.setRawMode(true);
         stdin.resume();
         deps = dependencies();
         focus = "action";
-        message = result.status === 0 ? "Restart Terminal to use the new Node.js." :
-          "Setup failed. Install Node.js LTS from nodejs.org and restart Terminal.";
+        message = result.status === 0 ? "Prerequisites installed. Restart your terminal if the checks still fail." :
+          "Setup failed. Check WinGet, uv and network access.";
         return menuScreen();
       }
     } else if (draft !== null) {
@@ -154,8 +157,8 @@ function menu(initial = "Install") {
     } else if (focus === "deps" && enter) {
       if (process.platform === "win32") {
         confirm = true;
-        message = "Install Node.js LTS including npm with winget? [y/N]";
-      } else message = "Install Node.js LTS from nodejs.org and restart.";
+        message = "Install missing prerequisites (Node.js LTS, npm, uv, Python) with WinGet and uv? [y/N]";
+      } else message = "Install Node.js 22+, npm, uv and Python 3.11+ and restart.";
     } else if (focus === "start" && enter) {
       if (action !== "Install") message = action + " preview only. No changes made.";
       else if (!deps.node) message = "Node.js >=22 required.";
@@ -168,6 +171,7 @@ function menu(initial = "Install") {
         try {
           const targets = install(directory, [...selected], deps);
           close();
+          if (targets.warning) console.warn(targets.warning);
           console.log("Installed GoPro Framework\n" + targets.join("\n"));
           return finish();
         } catch (error) { message = error.message; }
@@ -205,7 +209,7 @@ if (!args.length) {
   process.exitCode = 1;
 } else if (action) {
   if (stdin.isTTY && stdout.isTTY) menu(action);
-  else console.log(action + " selected (demo only). No changes made.");
+  else { console.error(action + " requires an interactive terminal. No changes made."); process.exitCode = 1; }
 } else if (command === "--version") {
   console.log(version);
 } else if (command === "--help") {

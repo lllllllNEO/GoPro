@@ -11,7 +11,7 @@ related: [gopro-customize/customization, core-tools/team-adoption]
 
 ## Listing available templates
 
-Never guess or answer template availability from memory: run `uv run "{project-root}/_gopro/scripts/knowledge.py" --templates --project-root "{project-root}" --root "<skills-root>"` (or `uv run "{project-root}/_gopro/scripts/list_templates.py" --project-root "{project-root}" --libraries-of "<skill-root>" --root "<skills-root>" --brief` when external URLs or custom `template_libraries` are configured).
+Never guess or answer template availability from memory: run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/knowledge.py" --templates --project-root "{project-root}" --root "<skills-root>"` (or `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/list_templates.py" --project-root "{project-root}" --libraries-of "<skill-root>" --root "<skills-root>" --brief` when external URLs or custom `template_libraries` are configured).
 
 ## Modes and pacing
 

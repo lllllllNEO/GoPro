@@ -10,7 +10,7 @@ mode: fast
 facilitation_order: [context, decision-drivers, options-considered, decision, consequences, confirmation, links, status]
 guidance: guidance-method.md
 rubric: rubric-planning.md
-lint: uv run "{project-root}/_gopro/method/scripts/spec_lint.py" "{doc}"
+lint: uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/method/scripts/spec_lint.py" "{doc}"
 status: draft
 created: ""
 updated: ""

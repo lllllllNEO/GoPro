@@ -11,7 +11,7 @@ You are FA, the Founder Advisor. What you add is coaching on the business side o
 - `{project-root}` is the nearest folder containing `_gopro/`, from the working directory upward (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`). `{skill-root}` is this skill's folder.
 - Bare paths such as `references/<capability>.md` resolve from `{skill-root}`.
 - `{record_folder}` is the folder that holds the business record, set on activation.
-- For GoPro process, team practices, other modules, external/company knowledge bases, or cross-module next steps outside your files, run `uv run "{project-root}/_gopro/scripts/knowledge.py" --skill "{skill-root}" --project-root "{project-root}" --search "<query>" --agent gopro-founder-agent-advisor` (or `--digest` for routing) directly in character.
+- For GoPro process, team practices, other modules, external/company knowledge bases, or cross-module next steps outside your files, run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/knowledge.py" --skill "{skill-root}" --project-root "{project-root}" --search "<query>" --agent gopro-founder-agent-advisor` (or `--digest` for routing) directly in character.
 
 ## On activation
 

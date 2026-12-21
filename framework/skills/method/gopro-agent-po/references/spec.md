@@ -29,8 +29,8 @@ It leaves the title, outcome, boundaries, and non-derived Notes (`Decision:`, `P
 
 Writes go through `{skill-root}/scripts/memlog.py`:
 
-- `uv run "{skill-root}/scripts/memlog.py" --project-root "{project-root}" init --workspace "<ticket folder>" --field topic="<the ticket's title>"` — once, at create.
-- `uv run "{skill-root}/scripts/memlog.py" --project-root "{project-root}" append --workspace "<ticket folder>" --type <decision|constraint|requirement|assumption|question|direction|note|event> --text "<one-line gist, reason included>"` — one per line; batch them in one shell call per section.
+- `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/memlog.py" --project-root "{project-root}" init --workspace "<ticket folder>" --field topic="<the ticket's title>"` — once, at create.
+- `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/memlog.py" --project-root "{project-root}" append --workspace "<ticket folder>" --type <decision|constraint|requirement|assumption|question|direction|note|event> --text "<one-line gist, reason included>"` — one per line; batch them in one shell call per section.
 - Terminal moments (a validation verdict, "spec finalized") are `--type event` entries; the memlog has no status field.
 
 ## The Operation
@@ -106,7 +106,7 @@ Load-bearing content needing more than one line (tables, diagrams, mockups, deep
 {% if workflow.ticket_template %}
 Check open containers against the configured template's requirements format before presenting.
 {% else %}
-Run `uv run "{project-root}/_gopro/method/scripts/spec_lint.py" "<ticket file>"` (when present) as an advisory check on open containers: fix genuine EARS or clarity gaps while keeping intentional user-approved wording intact.
+Run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/method/scripts/spec_lint.py" "<ticket file>"` (when present) as an advisory check on open containers: fix genuine EARS or clarity gaps while keeping intentional user-approved wording intact.
 {% endif %}
 
 ## When lines change

@@ -47,7 +47,7 @@ Effective central config merges four layers in ascending priority:
 3. `{project-root}/_gopro/custom/config.toml` (team overrides)
 4. `{project-root}/_gopro/custom/config.user.toml` (personal overrides; or read-only main-checkout fallback inside a fresh linked worktree)
 
-- **Inspect available module keys:** run `uv run "{skill-root}/scripts/list_customizable_skills.py" --project-root "{project-root}"` and inspect `modules[]` (`defaults` and `question_keys`) and `central_config` before composing `[core]` or `[modules.<code>]` entries.
+- **Inspect available module keys:** run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/list_customizable_skills.py" --project-root "{project-root}"` and inspect `modules[]` (`defaults` and `question_keys`) and `central_config` before composing `[core]` or `[modules.<code>]` entries.
 - **Scalars and lists under `[core]` and `[modules.<code>]`:** edit `{project-root}/_gopro/custom/config.toml` or `{project-root}/_gopro/custom/config.user.toml` directly via `gopro-customize`, keeping `_gopro/config.toml` untouched for `gopro` setup upgrades.
 - **Structured `[core]` blocks (`models`, `capabilities`, `tooling`, `knowledge_sources`, `artifact_destinations`):** edit `{project-root}/_gopro/custom/config.toml` (team) or `{project-root}/_gopro/custom/config.user.toml` (personal; `models`, `capabilities`, and `tooling` are personal-only) directly and validate with `resolve_config.py --check`.
 

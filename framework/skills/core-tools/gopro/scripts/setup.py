@@ -2217,13 +2217,14 @@ def source_file_location(project_root: Path, update_source: str, folder: str) ->
         )
     github = update_source.removeprefix("github:")
     owner, repository, *tree = github.split("/")
+    branch = "master" if (owner.lower(), repository.lower()) == ("lllllllneo", "gopro") else "main"
     # With no path the repo root is the skill, so its gpmod.toml sits at the root.
     parts = (*tree, folder, MANIFEST_NAME) if tree else (MANIFEST_NAME,)
     path = "/".join(urllib.parse.quote(part, safe="") for part in parts)
     return (
         "https://raw.githubusercontent.com/"
         f"{urllib.parse.quote(owner, safe='')}/"
-        f"{urllib.parse.quote(repository, safe='')}/main/{path}"
+        f"{urllib.parse.quote(repository, safe='')}/{branch}/{path}"
     )
 
 

@@ -16,6 +16,8 @@ Skip this section when invoked with `Automated Close lookup — skip startup che
 
 Otherwise, on turn 1 run `uv run "{skill-root}/scripts/startup_check.py" --project-root "{project-root}" --skill "{skill-root}"` with `--root "<folder>"` for each skills folder the host has active, project folders first (omit `--project-root` when `_gopro/` is absent), in parallel with the turn's first read (`knowledge.py` or the chosen action script).
 
+If update_errors is present, report which modules could not be checked and continue local work.
+
 When `action_needed` is false, proceed directly. When it is true:
 
 - When `local_issues` includes `missing_gopro`, focus solely on setup first — do not offer a tour or dump a list of capabilities yet (the tour comes after setup finishes). If the user only greeted you or asked where to start, introduce yourself as **the GoPro Agent** and simply ask whether they'd like you to run setup since it looks like their first time in this project; if they asked a specific question, answer it briefly and then offer setup.
@@ -39,5 +41,5 @@ Skip this section while the request is only a setup, tutorial, migrate or initia
 
 Everything else is help: a question, a discussion, what to do next, where to start, how to use the installed modules, or running a sequence of skills. Every help answer comes from the installed modules' own help, never from memory of GoPro or inference from skill names. Before answering:
 
-1. Run `uv run "{skill-root}/scripts/knowledge.py" --digest` with `--project-root "{project-root}"` (omit `--project-root` when `_gopro/` is absent) and `--root "<folder>"` for each skills folder the host has active, project folders first. Read its full output without piping through `head` or `grep` — the digest is already compact, and truncating it drops modules, cross-module `Slots`, and `Topics` listed near the bottom.
+1. Run `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{skill-root}/scripts/knowledge.py" --digest` with `--project-root "{project-root}"` (omit `--project-root` when `_gopro/` is absent) and `--root "<folder>"` for each skills folder the host has active, project folders first. Read its full output without piping through `head` or `grep` — the digest is already compact, and truncating it drops modules, cross-module `Slots`, and `Topics` listed near the bottom.
 2. Read `references/help.md` and follow it.

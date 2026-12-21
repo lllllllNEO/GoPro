@@ -28,7 +28,9 @@ These commands fetch the repository from GitHub. They do not require a published
 2. Use the arrow keys to navigate and **Space** to select assistants. Codex is selected by default.
 3. Choose **Start Installation** and press **Enter**. GoPro verifies each selected installation and prints its path.
 
-If you already have a checkout, run `node "/path/to/GoPro/bin/gopro.js"` from the target project instead. The installer uses bundled files and an existing Python interpreter. Some workflows may need network access on first use to fetch Python packages such as Jinja2, PyYAML or tiktoken.
+If you already have a checkout, run `node "/path/to/GoPro/bin/gopro.js"` from the target project instead. On Windows, run `.\install.ps1 -CheckOnly` from the checkout to check prerequisites. Run `.\install.ps1` to start setup. Node.js and npm must already exist to use npx.
+
+Setup prepares Python packages in `_gopro/wheels`. For restricted networks, use a local checkout or packed archive and set `GOPRO_WHEELS` to a trusted copy of that directory from the same OS, architecture and Python version. Include `token-data` for offline token counting. GitHub updates and remote services still need connectivity.
 
 ## Start a project
 
@@ -70,7 +72,7 @@ Installation stops if `_gopro`, `_gopro-output` or a matching skill folder alrea
 
 The CLI and npm package read directly from [framework/skills](framework/skills). To inspect the package contents from the repository root, run `npm pack --dry-run --ignore-scripts`. To test the CLI, run `node bin/gopro.js --help`.
 
-From the `framework` directory, use `uv run --frozen tools/validate_skills.py --strict` and `uv run --frozen tools/validate_file_refs.py --strict` to validate skills and references. Run `uv run --frozen python -m pytest` for the test suite.
+From the `framework` directory, use `uv run --frozen python tools/validate_skills.py --strict` and `uv run --frozen python tools/validate_file_refs.py --strict` to validate skills and references. Run `uv run --frozen python -m pytest` for the test suite.
 
 The latest local Windows run had five unresolved failures involving file symlinks and Git ignore rules. These development tests do not run during installation.
 

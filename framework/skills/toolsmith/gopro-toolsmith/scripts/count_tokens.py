@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -36,6 +37,11 @@ def count_tokens(text: str) -> tuple[int, str]:
     except Exception:
         return len(text) // 4, "fallback"
     try:
+        for parent in Path(__file__).resolve().parents:
+            data = parent / "_gopro" / "wheels" / "token-data"
+            if data.is_dir():
+                os.environ.setdefault("TIKTOKEN_CACHE_DIR", str(data))
+                break
         enc = tiktoken.get_encoding(ENCODING)
     except Exception:
         return len(text) // 4, "fallback"

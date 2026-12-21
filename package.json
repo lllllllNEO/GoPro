@@ -8,7 +8,7 @@
   "bugs": {
     "url": "https://github.com/lllllllNEO/GoPro/issues"
   },
-  "files": ["bin/gopro.js", "bin/bootstrap.js", "config/environments.json", "bin/install.js", "framework/skills"],
+  "files": ["install.ps1", "bin/gopro.js", "bin/bootstrap.js", "config/environments.json", "bin/install.js", "framework/skills"],
   "engines": {
     "node": ">=22"
   },

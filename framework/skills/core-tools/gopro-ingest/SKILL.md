@@ -26,7 +26,7 @@ Run headless when the caller says so or no person is present: ask nothing.
 
 ## Choose the template
 
-Use a template the caller or user named by path or URL. Otherwise list them: `uv run "{project-root}/_gopro/scripts/list_templates.py" {workflow.template_libraries} <libraries the caller passed> --folder ingest-templates --root "<folder>"`, with one `--root` for the project's skills folder, then one for each user-level skills folder your host loads. Script not found: the GoPro install predates it; ask the `gopro` skill to update, which refreshes the shared scripts, then list again.
+Use a template the caller or user named by path or URL. Otherwise list them: `uv run --offline --no-index --find-links "{project-root}/_gopro/wheels" "{project-root}/_gopro/scripts/list_templates.py" {workflow.template_libraries} <libraries the caller passed> --folder ingest-templates --root "<folder>"`, with one `--root` for the project's skills folder, then one for each user-level skills folder your host loads. Script not found: the GoPro install predates it; ask the `gopro` skill to update, which refreshes the shared scripts, then list again.
 
 Follow each `tool_sources` sentence to reach that library's templates too. Name any `unreachable` source, `missing` path other than `{project-root}/_gopro/custom/ingest-templates`, or `orphaned` extension, and go on without it. Read any GitHub file through `gh`.
 
