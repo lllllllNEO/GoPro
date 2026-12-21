@@ -1,0 +1,17 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+required_skills = ["gopro-facilitate"]
+recommended_skills = [
+  "gopro-brainstorming",
+  "gopro-deep-recon",
+  "gopro-project-context",
+]
+
+[skill.help]
+persona = "BI, BA"
+phase = "analyze"
+when = "Pre-commitment discovery documents and experiments"
+not_when = "Product contract PRDs (PM); ticket slicing (PO)"
+writes = "{output_folder}/{active_initiative}/<id>-<slug>/<id>-<slug>.md"
+after = ["gopro-agent-pm", "gopro-agent-po"]

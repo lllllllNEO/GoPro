@@ -1,0 +1,9 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+
+[skill.help]
+phase = "anytime"
+when = "Create, adopt, refresh, record pitfalls into, or audit lean AGENTS.md"
+not_when = "Repo architecture overviews (gopro-walkthrough / gopro-deep-recon)"
+writes = "{project-root}/AGENTS.md"

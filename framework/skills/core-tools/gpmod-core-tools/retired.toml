@@ -1,0 +1,18 @@
+# Skills this module no longer ships. `gopro setup` offers to delete any still installed and moves a renamed
+# skill's `_gopro/custom/` files to the new name. A retired name is never reused.
+renamed = [{ from = "gopro-help", to = "gopro" }]
+removed = [
+  "gopro-distillator",
+  "gopro-index-docs",
+  "gopro-init",
+  "gopro-shard-doc",
+  "gopro-market-research",
+  "gopro-domain-research",
+  "gopro-technical-research",
+  "gopro-review-adversarial-general",
+  "gopro-review-edge-case-hunter",
+  "gopro-review-verification-gap",
+  "gopro-editorial-review",
+  "gopro-editorial-review-prose",
+  "gopro-editorial-review-structure",
+]

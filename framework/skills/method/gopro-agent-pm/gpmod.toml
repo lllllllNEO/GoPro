@@ -1,0 +1,19 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+required_skills = ["gopro-facilitate"]
+recommended_skills = [
+  "gopro-agent-po",
+  "gopro-build-auto",
+  "gopro-agent-analyst",
+  "gopro-party-mode",
+  "gopro-advanced-elicitation",
+]
+
+[skill.help]
+persona = "PM, PM"
+phase = "plan"
+when = "Product discovery and PRDs (program/initiative/epic)"
+not_when = "Bounded story (gopro-build); light brief (BI then PO)"
+writes = "{output_folder}/{active_initiative}/<id>-<slug>/<id>-<slug>.md"
+after = ["gopro-agent-po", "gopro-agent-ux-designer", "gopro-agent-architect"]

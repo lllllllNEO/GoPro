@@ -1,0 +1,11 @@
+[skill]
+gpmod = "gpmod-toolsmith"
+source = "github:lllllllNEO/GoPro/framework/skills/toolsmith"
+required_skills = ["gopro-eval", { skill = "gopro-facilitate", version = "7.0.0", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" }]
+
+[skill.help]
+persona = "TS, Toolsmith"
+phase = "anytime"
+when = "Build, edit, cut, review, convert, package, validate, migrate skills"
+not_when = "App coding (gopro-build); config overrides (gopro-customize)"
+after = ["gopro-eval", "gopro"]

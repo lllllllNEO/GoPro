@@ -1,0 +1,10 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+
+[skill.help]
+phase = "implement"
+when = "Building a custom factory or unattended loop harness similar to an external orchestrator"
+not_when = "Direct user invocation or interactive delivery (use gopro-build)"
+writes = "story-<slug>-plan.md"
+after = ["gopro-retrospective"]

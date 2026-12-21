@@ -1,0 +1,4 @@
+# Skills this module no longer ships. `gopro setup` offers to delete any still installed and moves a renamed
+# skill's `_gopro/custom/` files to the new name. A retired name is never reused.
+renamed = [{ from = "gopro-eval-runner", to = "gopro-eval" }]
+removed = ["gopro-agent-builder", "gopro-workflow-builder", "gopro-module-builder", "gopro-gpb-setup"]

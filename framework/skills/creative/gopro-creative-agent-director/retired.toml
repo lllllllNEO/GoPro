@@ -1,0 +1,15 @@
+# Skills this module no longer ships. `gopro setup` offers to delete any still installed and moves a renamed
+# skill's `_gopro/custom/` files to the new name. A retired name is never reused.
+removed = [
+  "gpmod-cis",
+  "gopro-cis-agent-brainstorming-coach",
+  "gopro-cis-agent-creative-problem-solver",
+  "gopro-cis-agent-design-thinking-coach",
+  "gopro-cis-agent-innovation-strategist",
+  "gopro-cis-agent-presentation-master",
+  "gopro-cis-agent-storyteller",
+  "gopro-cis-design-thinking",
+  "gopro-cis-innovation-strategy",
+  "gopro-cis-problem-solving",
+  "gopro-cis-storytelling",
+]

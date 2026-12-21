@@ -1,0 +1,10 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+
+[skill.help]
+phase = "implement"
+when = "Interactive story/ticket delivery (60s preamble if standalone)"
+not_when = "Trivial typo/config edits"
+writes = "story-<slug>-plan.md, deferred-work.md"
+after = ["gopro-code-review", "gopro-walkthrough", "gopro-retrospective"]

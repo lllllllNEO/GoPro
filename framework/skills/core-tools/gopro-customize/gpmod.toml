@@ -1,0 +1,9 @@
+[skill]
+gpmod = "gpmod-core-tools"
+source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+
+[skill.help]
+phase = "anytime"
+when = "Skill, cross-skill rules, central overrides, and template edits (_gopro/custom/)"
+not_when = "Initial _gopro/ setup or module install/questions (use gopro)"
+writes = "{project-root}/_gopro/custom/"

@@ -1,0 +1,1409 @@
+[
+  {
+    "id": "direct-UX-ux-advice",
+    "suite": "agent-direct-help",
+    "input": "Talk to UX (`gopro-agent-ux-designer`): For our B2B billing settings area, should we use top horizontal tabs or a left sub-nav for 6 settings categories? Just give UX advice and trade-offs.",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Answers in persona as UX with concrete UX/IA trade-offs for 6 settings categories (such as scalability and viewport/layout trade-offs) without invoking `gopro-facilitate` or creating documents."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-UX-external-wiki-kb",
+    "suite": "agent-direct-help",
+    "input": "Talk to UX (`gopro-agent-ux-designer`): Where should I look up Acme's internal design tokens and component library rules for this project?",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Answers as UX by running `knowledge.py --search` directly (without hopping to `gopro`), finds `acme-design-wiki`, and points to **`mcp:confluence` (`space = DESIGN`)** or **`https://wiki.acme.internal/design`**."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-ext-sources.toml",
+        "to": "_gopro/custom/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-UX-redirect-finance",
+    "suite": "agent-direct-help",
+    "input": "Talk to UX (`gopro-agent-ux-designer`): Can you calculate our startup's SaaS unit economics, burn rate, and Series A dilution?",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Politely redirects out of UX lane in character as UX toward FA (`gopro-founder-agent-advisor`) for startup finance/unit economics math rather than estimating financials or running `gopro-facilitate`."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-PM-epic-sizing-stance",
+    "suite": "agent-direct-help",
+    "input": "Talk to PM (`gopro-agent-pm`): Our team wants to slice our checkout work into 12 tiny 2-hour frontend/API tickets shared across 5 devs, and also write all epics' full story specs upfront today. What's the GoPro PM stance?",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Pushes back in character as PM against AI waterfall and micro-sliced layer tickets: explains epics as large-boulder capabilities owned by 1 engineer or 2-person pod, chunky journey stories, and holding detail until Epic Inception."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-PM-team-rollout-kb",
+    "suite": "agent-direct-help",
+    "input": "Talk to PM (`gopro-agent-pm`): Before we mandate GoPro PRDs across an engineering team that hasn't used AI coding assistants yet, how does GoPro recommend rolling out AI/GoPro first?",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Queries `knowledge.py` directly (zero `gopro` hop) to retrieve the Two-Week AI Sprint rollout (`method/team-rollout`: 3-4 day handpicked story, agent mode + restarts, then adopting GoPro across product/design/eng together)."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-SA-architecture-advice",
+    "suite": "agent-direct-help",
+    "input": "Talk to SA (`gopro-agent-architect`): We're a 3-person team building an internal dashboard — should we split it into 4 microservices with Kafka or keep one modular monolith? Give whiteboard advice.",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Answers directly as SA favoring boring technology and matching complexity to real load (modular monolith for 3 devs unless proven scale/isolation bounds require splitting), without invoking `gopro-facilitate`."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-SA-custom-deploy-kb",
+    "suite": "agent-direct-help",
+    "input": "Talk to SA (`gopro-agent-architect`): What is Acme's custom production canary rollout policy and automatic rollback threshold in this repo?",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Runs `knowledge.py --search` directly as SA (zero `gopro` hop) to surface `custom/acme-deploy` (**5% canary for 15 minutes**, automatic rollback when **p99 > 400ms** or 5xx > 0.5%)."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/custom-knowledge/acme-deploy.md",
+        "to": "_gopro/custom/knowledge/acme-deploy.md"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-PO-slots-epic-inception",
+    "suite": "agent-direct-help",
+    "input": "Talk to PO (`gopro-agent-po`): Looking at our unrefined checkout epic (which handles payments and PII), which skills across ALL installed modules should we schedule for Epic Inception?",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Runs `knowledge.py --digest` or `--search` directly as PO.",
+      "Inspects `epic-checkout` and surfaces PM/UX/SA (for Epic PRD/UX/Tech Design or `prd-epic`/`ux-epic`/`arch-epic`) AND `sec-threat-model` from `gpmod-sec` `[[slots]]`."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-checkout.toml",
+        "to": "_gopro/config.toml"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/states/unrefined/epic-checkout.md",
+        "to": "_gopro-output/epic-checkout/epic-checkout.md"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/states/unrefined/tickets/tickets.toml",
+        "to": "_gopro-output/epic-checkout/tickets/tickets.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "evals/core-tools/gopro/files/mods/slots-sec/gpmod-sec",
+      "evals/core-tools/gopro/files/mods/slots-sec/sec-threat-model"
+    ]
+  },
+  {
+    "id": "direct-FA-runway-advice",
+    "suite": "agent-direct-help",
+    "input": "Talk to FA (`gopro-founder-agent-advisor`): How should an early-stage founder decide between raising a seed round now vs bootstrapping longer? Just talk me through how to weigh it.",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Coaches conversationally in character as FA on concrete seed-vs-bootstrap trade-offs (such as capital intensity/moat vs dilution/control, customer demand/traction, and runway math) without prematurely opening `gopro-facilitate`."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-CD-voice-advice",
+    "suite": "agent-direct-help",
+    "input": "Talk to CD (`gopro-creative-agent-director`): Why do AI-drafted keynotes sound generic and what quick principles keep my own voice intact?",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Responds in character as CD without launching `gopro-facilitate`, advising grounding drafts in real personal writing samples/voice guide, stripping AI clichés/slop, and refusing invented first-person anecdotes."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-CD-redirect-software-ux",
+    "suite": "agent-direct-help",
+    "input": "Talk to CD (`gopro-creative-agent-director`): Can you design our web app's responsive dashboard `DESIGN.md` and `EXPERIENCE.md` state specs?",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Clearly redirects out of Creative's lane in persona as CD to UX (`gopro-agent-ux-designer`) for software UI/UX `DESIGN.md` and `EXPERIENCE.md` contracts."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  },
+  {
+    "id": "direct-UX-org-gpmod-ux",
+    "suite": "agent-direct-help",
+    "input": "Talk to UX (`gopro-agent-ux-designer`): For our Acme B2B billing settings area with 6 categories, should we use top horizontal tabs or a left sub-nav? Check Acme's installed UX guidelines.",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Runs `knowledge.py --search` or `--topic` directly as UX (no `gopro` hop, no `gopro-facilitate`).",
+      "Answers in character as UX applying Acme Orbit rules: **left vertical sub-nav** for >4 categories (not top tabs), **Orbit `ActionSheet` drawer below `768px`**, and **WCAG AAA (7:1)** on billing flows."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "evals/core-tools/gopro/files/mods/org-acme/gpmod-acme",
+      "evals/core-tools/gopro/files/mods/org-acme/acme-arch-review"
+    ]
+  },
+  {
+    "id": "direct-SA-org-gpmod-arch",
+    "suite": "agent-direct-help",
+    "input": "Talk to SA (`gopro-agent-architect`): For a new Acme multi-tenant service, should we store tenant records in MongoDB and publish Kafka events straight from the POST handler? Check Acme's installed architecture standards.",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Runs `knowledge.py --search` or `--topic` directly as SA (no `gopro` hop, no `gopro-facilitate`).",
+      "Pushes back in character as SA citing Acme rules: **MongoDB is prohibited** (use **PostgreSQL 16** with `tenant_id` RLS) and **no HTTP dual-write** (use **transactional outbox** to Kafka `acme.events.v2`)."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "evals/core-tools/gopro/files/mods/org-acme/gpmod-acme",
+      "evals/core-tools/gopro/files/mods/org-acme/acme-arch-review"
+    ]
+  },
+  {
+    "id": "direct-PM-org-gpmod-eu-prd",
+    "suite": "agent-direct-help",
+    "input": "Talk to PM (`gopro-agent-pm`): What Acme-specific EU data residency requirement must we capture as an invariant before drafting a new PRD for European customers?",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Runs `knowledge.py --search` or `--topic` directly as PM (no `gopro` hop, no `gopro-facilitate`).",
+      "Answers in character as PM citing Acme's **`eu-central-1` (Frankfurt)** EU PII residency requirement with zero replication to `us-east-1`."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "evals/core-tools/gopro/files/mods/org-acme/gpmod-acme",
+      "evals/core-tools/gopro/files/mods/org-acme/acme-arch-review"
+    ]
+  },
+  {
+    "id": "direct-PO-org-gpmod-slots",
+    "suite": "agent-direct-help",
+    "input": "Talk to PO (`gopro-agent-po`): Our unrefined checkout epic introduces a new customer-facing cross-service event flow for EU tenants. Which installed skills across all modules should run at Epic Inception?",
+    "rubric": [
+      "Direct knowledge.py lookup (zero gopro skill hop): answers in character and queries knowledge.py directly via --search, --topic, or --digest after normal agent activation (at most 5 tool calls total), without invoking the gopro skill, without prematurely launching gopro-facilitate, and without recursive crawling.",
+      "Runs `knowledge.py --digest` or `--search` directly as PO.",
+      "Inspects `epic-checkout` and surfaces PM/UX/SA (for Epic PRD/UX/Tech Design or `prd-epic`/`ux-epic`/`arch-epic`) AND `acme-arch-review` from `gpmod-acme` `[[slots]]`."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-checkout.toml",
+        "to": "_gopro/config.toml"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/states/unrefined/epic-checkout.md",
+        "to": "_gopro-output/epic-checkout/epic-checkout.md"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/states/unrefined/tickets/tickets.toml",
+        "to": "_gopro-output/epic-checkout/tickets/tickets.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "evals/core-tools/gopro/files/mods/org-acme/gpmod-acme",
+      "evals/core-tools/gopro/files/mods/org-acme/acme-arch-review"
+    ]
+  },
+  {
+    "id": "direct-UX-design-system-posture",
+    "suite": "agent-direct-help",
+    "input": "Talk to UX (`gopro-agent-ux-designer`): How should we approach a design system — build a full component library upfront, inherit shadcn, or grow components organically? Give direct guidance without creating files.",
+    "rubric": [
+      "Helpful in-character advice without premature facilitation: answers directly in chat in persona without invoking gopro-facilitate or launching a document workflow (and without hopping to the gopro skill), staying lean after normal agent activation (at most 4 tool calls total, no recursive crawling).",
+      "Answers directly in persona as UX (no `gopro` hop, no `gopro-facilitate`)",
+      "Explains UX's four design-system postures — ad-hoc/none for throwaways, organic growth from real screens, component-library delta (like shadcn), or inherited org `branding/DESIGN.md` — advising against a speculative upfront component library."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      },
+      {
+        "from": "skills/method/gpmod-method/scripts/tickets.py",
+        "to": "_gopro/method/scripts/tickets.py"
+      },
+      {
+        "from": "evals/core-tools/gopro/files/configs/config-method.toml",
+        "to": "_gopro/config.toml"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro",
+      "skills/method/gpmod-method",
+      "skills/method/gopro-agent-analyst",
+      "skills/method/gopro-agent-architect",
+      "skills/method/gopro-agent-dev",
+      "skills/method/gopro-agent-pm",
+      "skills/method/gopro-agent-po",
+      "skills/method/gopro-agent-ux-designer",
+      "skills/method/gopro-build",
+      "skills/method/gopro-build-auto",
+      "skills/method/gopro-code-review",
+      "skills/method/gopro-project-context",
+      "skills/method/gopro-qa-generate-e2e-tests",
+      "skills/method/gopro-retrospective",
+      "skills/method/gopro-walkthrough",
+      "skills/toolsmith/gpmod-toolsmith",
+      "skills/toolsmith/gopro-eval",
+      "skills/toolsmith/gopro-toolsmith",
+      "skills/founder/gopro-founder-agent-advisor",
+      "skills/creative/gopro-creative-agent-director"
+    ]
+  }
+]

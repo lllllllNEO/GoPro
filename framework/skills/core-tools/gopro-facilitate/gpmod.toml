@@ -1,0 +1,8 @@
+[skill]
+gpmod = "gpmod-core-tools"
+source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+
+[skill.help]
+phase = "anytime"
+when = "Coaches, updates, or validates structured docs from unowned templates"
+writes = "{output_folder}/{active_initiative}/<id>-<slug>/<id>-<slug>.md"

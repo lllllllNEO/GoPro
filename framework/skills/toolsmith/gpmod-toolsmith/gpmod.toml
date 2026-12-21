@@ -1,0 +1,15 @@
+[gpmod]
+code = "toolsmith"
+version = "7.2.1"
+update_source = "github:lllllllNEO/GoPro/framework/skills/toolsmith"
+skills = ["gopro-toolsmith", "gopro-eval"]
+required_skills = [{ skill = "gopro", version = "7.0.0", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" }]
+pre_install_message = ""
+post_install_message = """Toolsmith is installed.
+Ask for TS to create GoPro or standalone skills, workflows, agents, or distributable GPMOD modules (ideal for packaging organizational customizations and context), optimize external skills for your specific model or harness, and integrate them into the GoPro ecosystem.
+gopro-eval measures whether a skill works: baseline, variant, quality, and trigger runs."""
+tour_highlights = [
+  { skills = ["gopro-toolsmith"], text = "**Skill Builder, Optimizer & Custom Persona Forge** — craft standalone or GoPro skills for any coding agent, design custom agent personas, optimize external skills for your model/harness, and package org rules into shareable GPMOD modules" },
+  { skills = ["gopro-toolsmith"], text = "**Memory-Backed AI Assistants** — author your own customized agent assistants with persistent cross-session memory that learn and evolve with you" },
+  { skills = ["gopro-eval"], text = "**Clean-Room Eval Benchmarks** — prove any skill actually works with quality, baseline, variant, cross-model, and trigger-accuracy benchmarks" },
+]

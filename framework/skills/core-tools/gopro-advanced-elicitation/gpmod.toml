@@ -1,0 +1,9 @@
+[skill]
+gpmod = "gpmod-core-tools"
+source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+
+[skill.help]
+phase = "anytime"
+when = "Named explicitly to critique and revise a draft"
+not_when = "Diff review (gopro-review); quick small choice"
+writes = "{output_folder}/{active_initiative}/elicitation-<topic>/"

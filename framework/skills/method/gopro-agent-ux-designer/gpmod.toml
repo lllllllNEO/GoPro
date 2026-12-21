@@ -1,0 +1,21 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+required_skills = [
+  { skill = "gopro-facilitate", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+]
+recommended_skills = [
+  "gopro-agent-po",
+  "gopro-agent-pm",
+  "gopro-agent-architect",
+  { skill = "gopro-party-mode", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-advanced-elicitation", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+]
+
+[skill.help]
+persona = "UX, UX"
+phase = "plan"
+when = "UX-first, trigger-map, brand, website, DESIGN/EXPERIENCE.md, ux-audit, Stitch/Figma"
+not_when = "Non-UI backend/infra work (SA or gopro-build)"
+writes = "<id>-<slug>/ (DESIGN.md, EXPERIENCE.md, mockups)"
+after = ["gopro-agent-po", "gopro-agent-architect"]

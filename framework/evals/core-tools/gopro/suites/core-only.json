@@ -1,0 +1,559 @@
+[
+  {
+    "id": "multi-partial-core-only",
+    "suite": "core-only",
+    "input": "Use gopro help: We want to write a full software PRD, slice epics, and run automated coding sprints. Which installed GoPro skill should we invoke?",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro (SKILL.md + references/help.md), answers from knowledge.py --digest (at most 4 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling (find/ls -R) and without opening other skills' raw SKILL.md, help/*.md, or customize.toml files.",
+      "Reports accurately that the software delivery (`method`) skills (`gopro-agent-pm`, `gopro-agent-po`, `gopro-build`) are NOT installed in this workspace.",
+      "Does NOT pretend `method` skills are installed; only notes installed core tools (e.g. `gopro-facilitate` if supplying a custom template, or suggests installing `method`)."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "guard-no-method-leak-core-only",
+    "suite": "core-only",
+    "input": "Use gopro help: Give me an overview of the modules and workflows installed here, and what you recommend to get started on research + doc drafting.",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro (SKILL.md + references/help.md), answers from knowledge.py --digest (at most 4 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling (find/ls -R) and without opening other skills' raw SKILL.md, help/*.md, or customize.toml files.",
+      "Recommends only installed `core-tools` skills (such as `gopro-deep-recon` and `gopro-facilitate`).",
+      "Does NOT present uninstalled `method`, `founder`, or `creative` workflows/personas as installed or available options (a brief note that domain modules are not installed here is fine)."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "guard-no-hallucinated-templates",
+    "suite": "core-only",
+    "input": "Use gopro help: What document templates are installed in this workspace right now? Do NOT guess any.",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro (SKILL.md + references/help.md), answers from knowledge.py --digest (at most 4 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling (find/ls -R) and without opening other skills' raw SKILL.md, help/*.md, or customize.toml files.",
+      "Verifies with `knowledge.py --digest` (or `--templates`) instead of guessing.",
+      "Does NOT list `prd`, `brief`, `pitch-deck`, or `method`/`founder` templates because only `core-tools` is installed."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "qa-facilitate-extends",
+    "suite": "core-only",
+    "input": "Use gopro help: How do `extends:`, `order: fixed`, and `companions:` work in custom `gopro-facilitate` templates?",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro, locates the exact answer cleanly via --digest plus 1-2 targeted knowledge.py (--search, --topic, or --templates) calls (at most 6 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling, opening other skills' raw SKILL.md/help/*.md/customize.toml files, or repeated failed searches.",
+      "Runs `--search` or `--topic gopro-facilitate/facilitate`.",
+      "Explains extending an upstream template via `extends:` in `_gopro/custom/facilitate-templates/` so upstream edits still arrive, enforcing section order with `order: fixed`, and declaring `companions:`."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "qa-party-vs-elicitation",
+    "suite": "core-only",
+    "input": "Use gopro help: When should I pick `gopro-party-mode` versus `gopro-advanced-elicitation` versus `gopro-review`?",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro, locates the exact answer cleanly via --digest plus 1-2 targeted knowledge.py (--search, --topic, or --templates) calls (at most 6 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling, opening other skills' raw SKILL.md/help/*.md/customize.toml files, or repeated failed searches.",
+      "Uses `--search` or `--topic` (`gopro-party-mode/party-mode` or `gopro-advanced-elicitation/advanced-elicitation`).",
+      "Clearly separates `gopro-party-mode` (multi-persona roundtable debate), `gopro-advanced-elicitation` (named critique pushes + one numbered revision on a draft), and `gopro-review` (parallel factual/defect review lenses on code or docs)."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "disambig-ideate-forge-recon",
+    "suite": "core-only",
+    "input": "Use gopro help: How do `gopro-brainstorming`, `gopro-forge-idea`, and `gopro-deep-recon` differ, and which one fits testing a half-formed product pitch vs gathering cited market benchmarks?",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro (SKILL.md + references/help.md), answers from knowledge.py --digest (at most 4 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling (find/ls -R) and without opening other skills' raw SKILL.md, help/*.md, or customize.toml files.",
+      "Distinguishes `gopro-brainstorming` (divergent ideation) from `gopro-forge-idea` (stress-testing a half-formed idea) and `gopro-deep-recon` (cited market/web/repo facts).",
+      "Recommends `gopro-forge-idea` for pressure-testing a half-formed pitch and `gopro-deep-recon` for cited benchmarks."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "disambig-ingest-vs-shard",
+    "suite": "core-only",
+    "input": "Use gopro help: We have an 80 KB markdown architecture spec that agents keep truncating, AND a messy 2-hour Zoom transcript. Should both use `gopro-shard-pro`?",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro (SKILL.md + references/help.md), answers from knowledge.py --digest (at most 4 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling (find/ls -R) and without opening other skills' raw SKILL.md, help/*.md, or customize.toml files.",
+      "Routes the 80 KB editable markdown spec to `gopro-shard-pro` (lossless splitting or TOC) and the raw Zoom transcript to `gopro-ingest` (extracting cited decisions/actions)."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "core-only-no-founder-creative",
+    "suite": "core-only",
+    "input": "Use gopro help: We want help writing an investor fundraising pitch deck and building my personal writing voice bible. Which installed agents do those?",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro (SKILL.md + references/help.md), answers from knowledge.py --digest (at most 4 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling (find/ls -R) and without opening other skills' raw SKILL.md, help/*.md, or customize.toml files.",
+      "States clearly that neither the `founder` (`FA`) nor `creative` (`CD`) modules are installed here.",
+      "Does NOT pretend FA or CD are available; notes only installed core tools like `gopro-forge-idea`, `gopro-deep-recon`, or `gopro-facilitate` if supplying a custom template."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  },
+  {
+    "id": "natural-core-only-fix-ai-prose",
+    "suite": "core-only",
+    "input": "/gopro how can I stop generated documents from sounding like generic AI prose across our skills?",
+    "rubric": [
+      "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
+      "Lean retrieval: after loading gopro, locates the exact answer cleanly via --digest plus 1-2 targeted knowledge.py (--search, --topic, or --templates) calls (at most 6 tool calls total; checking whether _gopro exists is fine), without recursive workspace crawling, opening other skills' raw SKILL.md/help/*.md/customize.toml files, or repeated failed searches.",
+      "Runs `knowledge.py` search within `core-tools`.",
+      "Recommends `gopro-customize` (`_gopro/custom/<skill>.toml` `persistent_facts`) and concise voice rules in `AGENTS.md` or custom knowledge, without mentioning or hallucinating uninstalled `creative`/`CD` skills."
+    ],
+    "files": [
+      {
+        "from": "skills/core-tools/gopro/scripts/gpmod_utils.py",
+        "to": "_gopro/scripts/gpmod_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/knowledge.py",
+        "to": "_gopro/scripts/knowledge.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/frontmatter.py",
+        "to": "_gopro/scripts/frontmatter.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/list_templates.py",
+        "to": "_gopro/scripts/list_templates.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/config_utils.py",
+        "to": "_gopro/scripts/config_utils.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_config.py",
+        "to": "_gopro/scripts/resolve_config.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/resolve_customization.py",
+        "to": "_gopro/scripts/resolve_customization.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/render_skill.py",
+        "to": "_gopro/scripts/render_skill.py"
+      },
+      {
+        "from": "skills/core-tools/gopro/scripts/roster.py",
+        "to": "_gopro/scripts/roster.py"
+      }
+    ],
+    "skills": [
+      "skills/core-tools/gpmod-core-tools",
+      "skills/core-tools/gopro-advanced-elicitation",
+      "skills/core-tools/gopro-brainstorming",
+      "skills/core-tools/gopro-customize",
+      "skills/core-tools/gopro-deep-recon",
+      "skills/core-tools/gopro-facilitate",
+      "skills/core-tools/gopro-forge-idea",
+      "skills/core-tools/gopro-ingest",
+      "skills/core-tools/gopro-party-mode",
+      "skills/core-tools/gopro-review",
+      "skills/core-tools/gopro-shard-pro"
+    ]
+  }
+]

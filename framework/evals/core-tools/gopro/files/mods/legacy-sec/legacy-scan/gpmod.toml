@@ -1,0 +1,3 @@
+[skill]
+gpmod = "gpmod-legacysec"
+source = "github:example/legacysec"

@@ -1,0 +1,3 @@
+[core]
+output_folder = "_gopro-output"
+active_initiative = "epic-legacy-export"

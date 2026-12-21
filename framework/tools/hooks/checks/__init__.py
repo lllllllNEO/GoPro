@@ -1,0 +1,1 @@
+"""GoPro repository hook checks."""

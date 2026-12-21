@@ -7,11 +7,12 @@ const path = require("node:path");
 const { stdin, stdout } = process;
 const { version } = require("../package.json");
 
+const { install, runtime } = require("./install");
 const actions = ["Install", "Update", "Uninstall"];
 const help = `Usage: gopro-framework [command]
 
 Run without a command to open the interactive menu.
-  install      Install GoPro Test
+  install      Install GoPro Framework
   update       Preview update
   uninstall    Preview removal
   --version    Show CLI version
@@ -29,27 +30,10 @@ function dependencies() {
     { cwd: path.dirname(process.execPath), encoding: "utf8", timeout: 5000, windowsHide: true });
   const npmVersion = npm.stdout?.trim();
   return {
+    ...runtime(),
     node: Number(process.versions.node.split(".")[0]) >= 22,
     npm: npm.status === 0 && /^\d+\.\d+\.\d+/.test(npmVersion) ? npmVersion : null
   };
-}
-
-function install(directory, environments) {
-  const targets = environments.map(env =>
-    path.resolve(directory, env.skillsPath, "gopro-test", "SKILL.md"));
-  for (const target of targets) {
-    if (fs.existsSync(target)) throw Error("Already exists: " + target);
-  }
-  const content = fs.readFileSync(path.join(__dirname, "../skills/gopro-test/SKILL.md"), "utf8");
-  if (!/^---\r?\nname: gopro-test\r?\n/.test(content)) throw Error("Invalid GoPro Test file");
-  for (const target of targets) {
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, content, { flag: "wx" });
-  }
-  for (const target of targets) {
-    if (fs.readFileSync(target, "utf8") !== content) throw Error("Verification failed: " + target);
-  }
-  return targets;
 }
 
 function menu(initial = "Install") {
@@ -64,6 +48,7 @@ function menu(initial = "Install") {
     rows = [];
     const lines = ["GoPro Framework v" + version + (source ? " / " + source : ""), "", "Dependencies",
       "  Node.js   " + process.version + (deps.node ? "  OK" : "  Requires >=22"),
+      "  Runtime   " + (deps.python ? deps.version + " / " + deps.uv : "Requires uv and Python >=3.11"),
       "  npm       " + (deps.npm || "Unavailable (optional for local install)")];
     function row(id, label) {
       rows.push(id);
@@ -79,7 +64,7 @@ function menu(initial = "Install") {
     for (const env of envs) row(env.id, (selected.has(env) ? "[x] " : "[ ] ") + env.name);
     lines.push("");
     row("start", branch ? "Load Branch Installer" : action === "Install" ? "Start Installation" +
-      (!deps.node || !selected.size ? " (disabled)" : "") : "Preview " + action);
+      (!deps.node || !deps.python || !selected.size ? " (disabled)" : "") : "Preview " + action);
     row("exit", "Exit");
     lines.push("", draft !== null ? "Type path | Enter save | Esc cancel" :
       "Up/Down navigate | Left/Right change | Space select | Enter confirm", message);
@@ -174,15 +159,16 @@ function menu(initial = "Install") {
     } else if (focus === "start" && enter) {
       if (action !== "Install") message = action + " preview only. No changes made.";
       else if (!deps.node) message = "Node.js >=22 required.";
+      else if (!deps.python) message = deps.error;
       else if (!selected.size) message = "Select at least one environment.";
       else {
         busy = true;
-        message = "Installing GoPro Test...";
+        message = "Installing GoPro Framework...";
         draw();
         try {
-          const targets = install(directory, [...selected]);
+          const targets = install(directory, [...selected], deps);
           close();
-          console.log("Installed GoPro Test\n" + targets.join("\n"));
+          console.log("Installed GoPro Framework\n" + targets.join("\n"));
           return finish();
         } catch (error) { message = error.message; }
         finally { busy = false; }

@@ -1,0 +1,7 @@
+[skill]
+gpmod = "gpmod-core-tools"
+source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+
+[skill.help]
+phase = "anytime"
+when = "Setup, status, updates, migrations, active_initiative, module help"

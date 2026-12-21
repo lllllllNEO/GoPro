@@ -1,0 +1,23 @@
+# Everything true of the whole {code} module. Unknown keys and tables are ignored.
+
+[gpmod]
+code = "{code}"
+version = "{version}"
+update_source = "{update_source}"
+skills = [{skills}]
+required_skills = [{ skill = "gopro", version = "{gopro_version}", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" }]
+{if-recommended}
+# Nice to have alongside. `gopro` mentions these once and does not insist.
+recommended_skills = [{recommended_skills}]
+{/if-recommended}
+pre_install_message = ""
+post_install_message = ""
+{if-questions}
+
+# Asked by `gopro setup` in this order. Members read each answer as modules.{code}.<key>.
+# `scope = "user"` makes an answer personal and uncommitted; leave it out for a team answer.
+[[gpmod.config_questions]]
+key = "{key}"
+prompt = "{prompt}"
+default = "{default}"
+{/if-questions}

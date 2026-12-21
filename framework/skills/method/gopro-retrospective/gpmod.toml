@@ -1,0 +1,10 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+
+[skill.help]
+phase = "validate"
+when = "Whole-epic review against Done when before PO closes epic"
+not_when = "Single ticket/PR review (gopro-code-review)"
+writes = "epic-<slug>-retrospective.md, approved adr-*.md"
+after = ["gopro-agent-po"]

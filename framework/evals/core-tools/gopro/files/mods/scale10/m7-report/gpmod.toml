@@ -1,0 +1,7 @@
+[skill]
+gpmod = "gpmod-m7"
+source = "github:example/m7"
+
+[skill.help]
+phase = "validate"
+when = "Exports m7 summary"

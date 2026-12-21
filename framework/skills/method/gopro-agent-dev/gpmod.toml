@@ -1,0 +1,19 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+recommended_skills = [
+  "gopro-build",
+  "gopro-build-auto",
+  "gopro-code-review",
+  "gopro-walkthrough",
+  "gopro-qa-generate-e2e-tests",
+  "gopro-retrospective",
+  "gopro-agent-po",
+]
+
+[skill.help]
+persona = "DEV, Dev"
+phase = "implement"
+when = "Choosing build/review depth, unblocking runs, or unattended loop guidance"
+not_when = "Direct coding execution of one story (gopro-build)"
+after = ["gopro-build", "gopro-code-review", "gopro-retrospective"]

@@ -1,0 +1,21 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+required_skills = [
+  { skill = "gopro-facilitate", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+]
+recommended_skills = [
+  "gopro-agent-po",
+  "gopro-agent-pm",
+  "gopro-project-context",
+  { skill = "gopro-party-mode", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-advanced-elicitation", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+]
+
+[skill.help]
+persona = "SA, Architect"
+phase = "plan"
+when = "Architecture spines, technical seams, APIs, ADRs, security"
+not_when = "One bounded story fitting existing patterns (gopro-build)"
+writes = "{output_folder}/{active_initiative}/<id>-<slug>/<id>-<slug>.md"
+after = ["gopro-agent-po"]

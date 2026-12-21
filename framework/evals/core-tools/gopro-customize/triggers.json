@@ -1,0 +1,74 @@
+[
+  {
+    "query": "customize gopro so every workflow reminds the team to check our API compatibility notes first",
+    "should_trigger": true
+  },
+  {
+    "query": "apply one shared on_complete instruction across all my gopro-* skills via rules.toml",
+    "should_trigger": true
+  },
+  {
+    "query": "override a setting in config.user.toml for my personal model preferences without changing team config",
+    "should_trigger": true
+  },
+  {
+    "query": "make PM's PRD include a Security Sign-off section for the whole team",
+    "should_trigger": true
+  },
+  {
+    "query": "tailor the facilitator pitch deck template so every slide ends with an explicit risk callout",
+    "should_trigger": true
+  },
+  {
+    "query": "what can I customize on SA or the build skill?",
+    "should_trigger": true
+  },
+  {
+    "query": "set a personal voice guide path just for me in _gopro/custom/config.user.toml",
+    "should_trigger": true
+  },
+  {
+    "query": "change a module default under [modules.creative] in _gopro/custom/config.toml without editing _gopro/config.toml",
+    "should_trigger": true
+  },
+  {
+    "query": "update our per-skill override in _gopro/custom/ so the skill starts in thorough review mode",
+    "should_trigger": true
+  },
+  {
+    "query": "reset my personal rules.user.toml overrides back to the team defaults",
+    "should_trigger": true
+  },
+  {
+    "query": "run initial gopro setup and configure our project folders for this repo",
+    "should_trigger": false
+  },
+  {
+    "query": "install the founder module and answer its onboarding prompts",
+    "should_trigger": false
+  },
+  {
+    "query": "build a brand new custom skill for generating release changelogs with gopro-toolsmith",
+    "should_trigger": false
+  },
+  {
+    "query": "write a new PRD for our billing checkout redesign from these discovery notes",
+    "should_trigger": false
+  },
+  {
+    "query": "edit src/auth/login.ts to validate JWT expiry before refreshing tokens",
+    "should_trigger": false
+  },
+  {
+    "query": "review the current epic branch and check for regression risks before opening a PR",
+    "should_trigger": false
+  },
+  {
+    "query": "check whether there are any module updates available for gopro",
+    "should_trigger": false
+  },
+  {
+    "query": "help me understand how the ticket tree stores epics and stories in _gopro-obeya",
+    "should_trigger": false
+  }
+]

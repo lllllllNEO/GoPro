@@ -1,0 +1,25 @@
+# Both tables in one file: this folder is the {code} module and its one skill.
+
+[gpmod]
+code = "{code}"
+version = "{version}"
+update_source = "{update_source}"
+required_skills = [{ skill = "gopro", version = "{gopro_version}", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" }]
+pre_install_message = ""
+post_install_message = ""
+
+# Asked by `gopro setup` in this order. The skill reads each answer as modules.{code}.<key>.
+# `scope = "user"` makes an answer personal and uncommitted; leave it out for a team answer.
+[[gpmod.config_questions]]
+key = "{key}"
+prompt = "{prompt}"
+default = "{default}"
+
+# Empty on purpose: the record is in this file, so the module's one skill is this folder.
+[skill]
+
+# Compact Turn-1 help metadata read by gopro knowledge.py --digest.
+[skill.help]
+phase = "anytime"
+when = "{when}"
+# not_when = "{not_when}"

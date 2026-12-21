@@ -1,0 +1,11 @@
+[skill]
+gpmod = "gpmod-method"
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+
+[skill.help]
+persona = "PO, PO"
+phase = "plan"
+when = "Minimal Altitude SOT, slicing, Epic Inception, board, REPLAN"
+not_when = "Open product/UX discovery (PM or UX in fresh chat)"
+writes = "<type>-<slug>.md, tickets/tickets.toml, story-<slug>.md, backlog/"
+after = ["gopro-build"]

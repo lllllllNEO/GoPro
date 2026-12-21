@@ -1,0 +1,9 @@
+[skill]
+gpmod = "gpmod-core-tools"
+source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+
+[skill.help]
+phase = "anytime"
+when = "Stress-tests a half-formed idea until hardened, killed, or clarified"
+not_when = "Divergent ideation (gopro-brainstorming) or research (gopro-deep-recon)"
+writes = "{output_folder}/{active_initiative}/forge-<slug>/forge-<slug>.md"

@@ -1,0 +1,42 @@
+[module]
+role = "Standalone ideation, research, facilitation, critique, ingest, sharding, and customization tools."
+not_for = "Domain-specific workflows owned by other installed modules."
+docs_url = "https://github.com/lllllllNEO/GoPro#readme"
+rules = [
+  "No mandatory gates: offer core tools only when useful.",
+  "Recommend only skills in Installed Skills; never invent uninstalled domain skills or templates.",
+]
+
+[[routes]]
+kind = "intent"
+when = "Divergent ideation vs stress-testing an idea vs cited facts"
+recommend = "gopro-brainstorming | gopro-forge-idea | gopro-deep-recon"
+why = "Diverge, probe assumptions, or pull cited repo/web facts."
+topic = "gopro-deep-recon/research"
+
+[[routes]]
+kind = "intent"
+when = "Distill raw transcripts/memos vs split >50 KB markdown"
+recommend = "gopro-ingest | gopro-shard-pro"
+why = "Cited notes from raw inputs vs lossless shards + TOC."
+topic = "gopro-ingest/ingest"
+
+[[routes]]
+kind = "intent"
+when = "Structured doc without a domain owner vs _gopro/custom overrides"
+recommend = "gopro-facilitate | gopro-customize"
+why = "Coach templates (--templates first) or write custom overrides."
+topic = "gopro-facilitate/facilitate"
+
+[[routes]]
+kind = "intent"
+when = "Review diff/doc vs named critique push vs multi-persona debate"
+recommend = "gopro-review | gopro-advanced-elicitation | gopro-party-mode"
+why = "Defect lenses, named critique revision, or multi-persona debate."
+topic = "gopro-party-mode/party-mode"
+
+[[routes]]
+kind = "intent"
+when = "Setup, status, migration, updates, or active_initiative switch"
+recommend = "gopro"
+why = "Setup, status, migrations, and active_initiative config."

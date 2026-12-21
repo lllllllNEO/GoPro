@@ -1,0 +1,7 @@
+[skill]
+gpmod = "gpmod-m6"
+source = "github:example/m6"
+
+[skill.help]
+phase = "validate"
+when = "Exports m6 summary"

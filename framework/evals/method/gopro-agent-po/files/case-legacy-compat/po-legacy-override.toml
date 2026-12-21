@@ -1,0 +1,2 @@
+[workflow]
+ticket_template = "_gopro/custom/legacy-ticket.md"

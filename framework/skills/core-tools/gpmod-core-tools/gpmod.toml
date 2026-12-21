@@ -1,0 +1,36 @@
+[gpmod]
+code = "core-tools"
+version = "7.2.1"
+update_source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+skills = [
+  "gopro",
+  "gopro-advanced-elicitation",
+  "gopro-brainstorming",
+  "gopro-customize",
+  "gopro-deep-recon",
+  "gopro-facilitate",
+  "gopro-forge-idea",
+  "gopro-ingest",
+  "gopro-party-mode",
+  "gopro-review",
+  "gopro-shard-pro",
+]
+required_skills = ["gopro"]
+pre_install_message = "GoPro requires uv and Python 3.11 or later."
+post_install_message = "GoPro is ready."
+tour_highlights = [
+  { skills = ["gopro-facilitate"], text = "**Adaptive Facilitation Engine** — coaches you interactively (freeform, step-by-step, or fast) through any structured document or custom template, sketching live visuals and HTML previews as decisions settle" },
+  { skills = ["gopro-customize"], text = "**Customize Anything** — tailor any agent's persona, workflow, or document template for your team or yourself without touching shipped files" },
+  { skills = ["gopro-party-mode"], text = "**Party Mode** — bring multiple specialist personas into one lively roundtable to debate tough calls from every angle" },
+  { skills = ["gopro-brainstorming", "gopro-forge-idea"], text = "**Brainstorming & Forge an Idea** — diverge freely on wild concepts or pressure-test a half-formed idea before committing" },
+  { skills = ["gopro-advanced-elicitation"], text = "**Deep Critique (Advanced Elicitation)** — push any draft or plan harder with named methods like Pre-Mortem, Red Team, First Principles, or Socratic questioning" },
+  { skills = ["gopro-review"], text = "**Multi-Lens Review** — run independent parallel reviewers over any diff, PR, or document to catch blind spots and edge cases" },
+  { skills = ["gopro-deep-recon"], text = "**Deep Recon** — cited web, market, competitor, and codebase research grounded in verifiable sources" },
+  { skills = ["gopro-ingest", "gopro-shard-pro"], text = "**Ingest & Shard** — distill messy transcripts and dumps into cited notes, or split oversized docs cleanly for AI agents" },
+]
+
+# Asked by `gopro setup`. Skills read the answer as modules.core-tools.design_system.
+[[gpmod.config_questions]]
+key = "design_system"
+prompt = "Path to a brand or design system that documents and visuals should follow (a DESIGN.md, brand guide, CSS tokens, or a folder of them). If the project already has one, offer its path. Leave empty for none; it can be set later."
+default = ""

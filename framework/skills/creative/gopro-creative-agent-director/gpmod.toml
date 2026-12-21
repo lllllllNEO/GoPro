@@ -1,0 +1,44 @@
+[gpmod]
+code = "creative"
+version = "7.2.1"
+update_source = "github:lllllllNEO/GoPro/framework/skills/creative"
+required_skills = [
+  { skill = "gopro", version = "7.0.0", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-facilitate", version = "7.0.0", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+]
+pre_install_message = ""
+post_install_message = """Creative is installed.
+Ask for CD, the Creative Director: turn freeform braindumps into scripts or essays in your own voice, build stories, characters, worlds, talks, and visual decks, crack hard non-code problems, or convene the Creative Studio and Midnight Salon. She keeps your voice bible, blacklist, and creative canon in one folder so every piece builds on the last."""
+tour_highlights = [
+  { skills = ["gopro-creative-agent-director"], text = "**Stories, Worlds, Talks & Visual Slide Decks** — co-create vivid fiction, characters, lore worlds, conference keynotes, and cinematic visual decks, or crack impossible non-code puzzles with TRIZ and Design Thinking" },
+  { skills = ["gopro-creative-agent-director"], text = "**Creative Studio & Midnight Salon (In Your Real Voice)** — convene a room of distinct creative voices to riff, challenge, and elevate your rough braindumps while keeping every draft unmistakably yours — zero generic AI slop" },
+]
+
+# Asked by `gopro setup`. The skill reads the answers as modules.creative.record_folder and modules.creative.voice_guide.
+[[gpmod.config_questions]]
+key = "record_folder"
+prompt = "Where should the creative record live (voice bible, exemplars, audience, canon, braindumps, threads)?"
+default = "{project-root}/creative"
+
+[[gpmod.config_questions]]
+key = "voice_guide"
+prompt = "Optional path to an existing writing or speaking voice guide. Leave empty to use {record_folder}/voice-bible.md."
+default = ""
+scope = "user"
+
+[skill]
+recommended_skills = [
+  { skill = "gopro-brainstorming", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-forge-idea", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-deep-recon", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-party-mode", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-advanced-elicitation", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+  { skill = "gopro-review", source = "github:lllllllNEO/GoPro/framework/skills/core-tools" },
+]
+
+[skill.help]
+persona = "CD, Creative Director"
+phase = "anytime"
+when = "Author-voiced writing, stories/worlds, talks, decks, TRIZ/rooms"
+not_when = "Software UI/UX (UX), investor finance (FA), Resolve timelines"
+writes = "{output_folder}/<id>-<slug>/ + {modules.creative.record_folder}/"

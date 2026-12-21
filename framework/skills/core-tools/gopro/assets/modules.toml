@@ -1,0 +1,54 @@
+# Official and partner GoPro modules catalog read by `modules.py catalog`.
+# Bundled modules under `skills/` are checked for parity by `tools/validate_skills.py`.
+
+[[modules]]
+code = "core-tools"
+name = "Core Tools"
+summary = "The GoPro Agent, document facilitation, customization, multi-agent discussions, reviews, brainstorming, and deep research."
+best_for = "Every GoPro project — provides the GoPro Agent and shared facilitation tools."
+source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+record_folder = "gpmod-core-tools"
+docs_url = "https://github.com/lllllllNEO/GoPro#readme"
+tier = "core"
+
+[[modules]]
+code = "method"
+name = "GoPro Method"
+summary = "The premier AI SDLC framework scaling from solo hobbyist to enterprise multi-team delivery — combining Spec-Driven Development at all altitudes with compound engineering that learns and evolves with your project. Simplified yet more powerful and customizable in v7 with BI, PM, PO, UX, SA, and DEV to ideate, analyze, plan, design, build, validate, and release."
+best_for = "Solo builders through enterprise multi-team organizations scaling AI software delivery from idea to release."
+source = "github:lllllllNEO/GoPro/framework/skills/method"
+record_folder = "gpmod-method"
+docs_url = "https://github.com/lllllllNEO/GoPro#readme"
+tier = "official"
+
+[[modules]]
+code = "founder"
+name = "Founder"
+summary = "FA, the Founder Advisor: business documents from startup diagnostic to board pack, financial modeling, customer evidence, investor tracking, and pitch rooms."
+best_for = "Founders, product leaders, and operators working on strategy, fundraising, or GTM."
+source = "github:lllllllNEO/GoPro/framework/skills/founder"
+record_folder = "gopro-founder-agent-advisor"
+docs_url = "https://github.com/lllllllNEO/GoPro#readme"
+tier = "official"
+
+[[modules]]
+code = "creative"
+name = "Creative"
+summary = "CD, the Creative Director: voice-grounded talks, essays, scripts, stories, characters, worlds, presentations, and studio rooms."
+best_for = "Writers, speakers, and creators crafting talks, narratives, scripts, or creative worlds."
+source = "github:lllllllNEO/GoPro/framework/skills/creative"
+record_folder = "gopro-creative-agent-director"
+docs_url = "https://github.com/lllllllNEO/GoPro#readme"
+tier = "official"
+replaces = ["cis"]
+
+[[modules]]
+code = "toolsmith"
+name = "Toolsmith"
+summary = "TS, the Toolsmith, plus gopro-eval: create GoPro or standalone skills, workflows, agents, and distributable GPMOD modules (including packaging organizational customizations and context), optimize external skills for your specific model or harness, integrate them into GoPro, and prove quality with evals."
+best_for = "Builders and teams authoring standalone or GoPro skills, shipping organizational customizations as a GPMOD, or optimizing external skills for their model and harness."
+source = "github:lllllllNEO/GoPro/framework/skills/toolsmith"
+record_folder = "gpmod-toolsmith"
+docs_url = "https://github.com/lllllllNEO/GoPro#readme"
+tier = "official"
+

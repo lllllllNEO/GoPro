@@ -1,0 +1,8 @@
+[skill]
+gpmod = "gpmod-core-tools"
+source = "github:lllllllNEO/GoPro/framework/skills/core-tools"
+
+[skill.help]
+phase = "anytime"
+when = "Cited web/git/repo research, bake-offs, report distillation"
+writes = "{output_folder}/{active_initiative}/research-<topic>/research-<topic>.md"
