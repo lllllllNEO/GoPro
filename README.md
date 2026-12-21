@@ -16,12 +16,6 @@ For the main branch, run
 npx github:lllllllNEO/GoPro#master
 ```
 
-For the development branch, run
-
-```sh
-npx github:lllllllNEO/GoPro#develop
-```
-
 These commands fetch the repository from GitHub. They do not require a published GoPro release on npm.
 
 1. Leave **Action** on **Install** and check **Directory**. The default destination is your current project.
